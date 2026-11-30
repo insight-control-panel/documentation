@@ -4807,6 +4807,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#attune-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Attune Adapter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prometheus" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10356,6 +10367,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#attune-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Attune Adapter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prometheus" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10735,6 +10757,44 @@ The following metrics are recorded:</p>
 </table>
 <p>A new metric entry is created for each tag combination.
 The collection of telemetry data for the backend requests can be switched off setting the environment variable <strong>INSIGHT_V3_SERVER_METRICS_ENABLED=false</strong></p>
+<h3 id="attune-adapter">Attune Adapter<a class="headerlink" href="#attune-adapter" title="Permanent link">&para;</a></h3>
+<p>Telemetry data for SOAP- and Rest-Requests is available at <code>http://localhost:8080/insight-infor-adapter/metrics</code>.
+The following metrics are recorded:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Metric Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Labels</strong></th>
+<th><strong>Unit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http_request_seconds_count</code></td>
+<td><code>counter</code></td>
+<td>Number of HTTP requests recorded</td>
+<td><code>service</code></td>
+<td>count</td>
+</tr>
+<tr>
+<td><code>http_request_seconds_sum</code></td>
+<td><code>counte</code></td>
+<td>Sum of all recorded request durations</td>
+<td><code>service</code></td>
+<td>seconds</td>
+</tr>
+<tr>
+<td><code>http_request_seconds_max</code></td>
+<td><code>gauge</code></td>
+<td>Maximum observed request duration</td>
+<td><code>service</code></td>
+<td>seconds</td>
+</tr>
+</tbody>
+</table>
+<p>A new metric entry is created for each tag combination.</p>
 <h2 id="prometheus">Prometheus<a class="headerlink" href="#prometheus" title="Permanent link">&para;</a></h2>
 <p>A database is required so that statistics can be created over a period of time.
 The data available at <code>http://localhost:8080/&lt;service&gt;/metrics</code> comes in a format that can be scraped directly from the open source time series database <a href="https://prometheus.io">Prometheus</a>.</p>
