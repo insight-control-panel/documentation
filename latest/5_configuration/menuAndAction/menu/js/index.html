@@ -6629,6 +6629,89 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recordapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        recordApi
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="recordApi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-offline-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Without offline support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loaddeep-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadDeep result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadrecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadRecord
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loaddeep" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadDeep
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#createrecord-and-addchild" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        createRecord and addChild
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10581,6 +10664,89 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#recordapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        recordApi
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="recordApi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-offline-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Without offline support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loaddeep-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadDeep result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadrecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadRecord
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loaddeep" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        loadDeep
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#createrecord-and-addchild" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        createRecord and addChild
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10635,6 +10801,10 @@
 <tr>
 <td><code>refreshTree(treeName?)</code></td>
 <td>Updates the list of the given or current tree. Example below.</td>
+</tr>
+<tr>
+<td><code>recordApi</code></td>
+<td>Provides functions to load, create and modify records from the local offline store and/or the backend. See <a href="#recordapi">recordApi</a> below.</td>
 </tr>
 </tbody>
 </table>
@@ -10793,6 +10963,185 @@
 <span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refreshTree('my-tree-name')"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="recordapi">recordApi<a class="headerlink" href="#recordapi" title="Permanent link">&para;</a></h2>
+<p><code>recordApi</code> gives access to records that are not already available as <code>object</code>, both from the local offline store and from the backend, and allows new or changed records to be stored offline for the next synchronization.</p>
+<table>
+<thead>
+<tr>
+<th>functions</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recordApi.loadRecord(path, mode?)</code></td>
+<td>Loads the record at <code>path</code>. Resolves with the record or rejects if it could not be loaded. See <a href="#mode">mode</a> below. Default mode is <code>LOCAL_THEN_REMOTE</code>.</td>
+</tr>
+<tr>
+<td><code>recordApi.loadDeep(path, mode?)</code></td>
+<td>Loads the record at <code>path</code> together with all of its children, grandchildren, etc. See <a href="#mode">mode</a> and <a href="#loaddeep-result">loadDeep result</a> below. Default mode is <code>LOCAL_THEN_REMOTE</code>.</td>
+</tr>
+<tr>
+<td><code>recordApi.createRecord(tree, node, record)</code></td>
+<td>Creates a new, offline-only <code>record</code> below <code>tree/node</code> and marks it as changed so it is uploaded on the next synchronization. Resolves with the created record, whose <code>path</code> has been set.</td>
+</tr>
+<tr>
+<td><code>recordApi.createDraftRecord(tree, node, record)</code></td>
+<td>Like <code>createRecord</code>, but the record is marked as draft: it is stored and shown like any other changed record, but the synchronization skips it (and its documents) until the draft is released. Resolves with the created record, whose <code>path</code> has been set. Currently drafts can only be used for a <a href="../../../wizard/wizard/">wizard</a>: they are released automatically for the upload when the wizard changes to a status of the stage <code>review</code> or <code>completed</code>.</td>
+</tr>
+<tr>
+<td><code>recordApi.changeRecord(record)</code></td>
+<td>Marks an existing <code>record</code> (with a <code>path</code> already set, e.g. from <code>loadRecord</code>) as changed so it is uploaded on the next synchronization. Resolves with the changed record.</td>
+</tr>
+<tr>
+<td><code>recordApi.storeRecord(record)</code></td>
+<td>Stores <code>record</code> in the local offline store, without marking it as changed and without uploading it on the next synchronization. Resolves with the stored record.</td>
+</tr>
+<tr>
+<td><code>recordApi.addChild(parentPath, childPath)</code></td>
+<td>Links one or more offline <code>childPath</code>s (a single path or an array of paths) to <code>parentPath</code>, so they are returned as children when <code>parentPath</code> is loaded with <code>loadRecord</code> or <code>loadDeep</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>createRecord</code>, <code>changeRecord</code> and <code>storeRecord</code> only store data locally. Use <code>createRecord</code> or <code>changeRecord</code> for data that must be uploaded to the backend on the next synchronization, and <code>storeRecord</code> for records that should merely be available locally (for example to combine them with <code>addChild</code>).</p>
+<p><code>createDraftRecord</code> also only stores data locally. A draft is not uploaded until it is released, which currently only happens in a <a href="../../../wizard/wizard/">wizard</a> (transition to the stage <code>review</code> or <code>completed</code>, or the default complete button). Outside of a wizard a draft would never be uploaded.</p>
+<p>This describes the behavior with offline support. See <a href="#without-offline-support">Without offline support</a> for the behavior when <code>disableOfflineSupport</code> is set.</p>
+</div>
+<h3 id="without-offline-support">Without offline support<a class="headerlink" href="#without-offline-support" title="Permanent link">&para;</a></h3>
+<p>If <a href="../../../client-configuration/general/#disableOfflineSupport"><code>disableOfflineSupport</code></a> is set (this is also the default in Insight Web in the browser), there is no local offline store and no synchronization. The functions then behave as follows:</p>
+<table>
+<thead>
+<tr>
+<th>functions</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loadRecord</code>, <code>loadDeep</code></td>
+<td>Every <code>mode</code> is treated as <code>'REMOTE'</code>, records are only fetched from the backend. If the client is offline, <code>loadRecord</code> is rejected and <code>loadDeep</code> returns no data.</td>
+</tr>
+<tr>
+<td><code>createRecord</code></td>
+<td>Creates the record directly in the backend. Resolves with the record returned by the backend, so use the resolved record and its <code>path</code> instead of the passed <code>record</code>. Rejected if the backend request fails or the client is offline.</td>
+</tr>
+<tr>
+<td><code>createDraftRecord</code></td>
+<td>Behaves like <code>createRecord</code>: the record is created in the backend immediately and is <strong>not</strong> held back as a draft.</td>
+</tr>
+<tr>
+<td><code>changeRecord</code></td>
+<td>Saves the record directly in the backend. Rejected if the backend request fails or the client is offline. Currently all properties of the <code>record</code> are sent, not only the changed ones.</td>
+</tr>
+<tr>
+<td><code>storeRecord</code>, <code>addChild</code></td>
+<td>Do nothing. <code>storeRecord</code> resolves with the passed <code>record</code>, <code>addChild</code> resolves with <code>undefined</code>. Nothing is stored or linked, so the data is not available for a later <code>loadRecord</code> or <code>loadDeep</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mode">mode<a class="headerlink" href="#mode" title="Permanent link">&para;</a></h3>
+<p><code>loadRecord</code> and <code>loadDeep</code> accept an optional <code>mode</code> that controls whether the local offline store or the backend is preferred:</p>
+<table>
+<thead>
+<tr>
+<th>mode</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'LOCAL'</code></td>
+<td>Only loads from the local offline store.</td>
+</tr>
+<tr>
+<td><code>'LOCAL_THEN_REMOTE'</code></td>
+<td>Loads from the local offline store first and only fetches the parts that are missing locally from the backend. Default.</td>
+</tr>
+<tr>
+<td><code>'REMOTE_THEN_LOCAL'</code></td>
+<td>Fetches from the backend first and falls back to the local offline store for the parts that could not be fetched. See note below.</td>
+</tr>
+<tr>
+<td><code>'REMOTE'</code></td>
+<td>Only fetches from the backend. See note below.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With <code>'REMOTE_THEN_LOCAL'</code> and <code>'REMOTE'</code>, records that were changed offline (see <code>createRecord</code>/<code>changeRecord</code>) are always read from the local offline store instead, so local changes are never overwritten by backend data.</p>
+</div>
+<h3 id="loaddeep-result">loadDeep result<a class="headerlink" href="#loaddeep-result" title="Permanent link">&para;</a></h3>
+<p><code>loadDeep</code> resolves with an object that provides:</p>
+<table>
+<thead>
+<tr>
+<th>function/property</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>the record at <code>path</code> itself</td>
+</tr>
+<tr>
+<td><code>getRecord(path)</code></td>
+<td>returns the loaded record at the given <code>path</code>, or <code>undefined</code> if it was not loaded</td>
+</tr>
+<tr>
+<td><code>getRecords(paths)</code></td>
+<td>returns the loaded records for the given <code>paths</code>, skipping paths that were not found</td>
+</tr>
+<tr>
+<td><code>getAllRecords()</code></td>
+<td>returns all loaded records (not including <code>start</code>)</td>
+</tr>
+<tr>
+<td><code>getRecordsByNode(nodeName)</code></td>
+<td>returns all loaded records that belong to the given node type</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loadrecord">loadRecord<a class="headerlink" href="#loadrecord" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JavaScript"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon-fire"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"js"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return recordApi.loadRecord('tree/node/1');"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="loaddeep">loadDeep<a class="headerlink" href="#loaddeep" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JavaScript"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon-fire"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"js"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return recordApi.loadDeep('tree/node/1', 'REMOTE').then((data) =&gt; data.getRecordsByNode('child'));"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="createrecord-and-addchild">createRecord and addChild<a class="headerlink" href="#createrecord-and-addchild" title="Permanent link">&para;</a></h3>
+<p>Creates a new offline child record below <code>object</code> and links it to <code>object</code> so it shows up as a child right away, without waiting for a synchronization:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JavaScript"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon-fire"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"js"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return recordApi.createRecord('tree', 'child', { uniqueId: '', properties: {} }).then((newRecord) =&gt; recordApi.addChild(object.path, newRecord.path));"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
