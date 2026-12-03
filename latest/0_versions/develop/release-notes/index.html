@@ -10397,21 +10397,29 @@
 <h1 id="release-notes-develop">Release Notes Develop<a class="headerlink" href="#release-notes-develop" title="Permanent link">&para;</a></h1>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Tree visibility for V2 and V3 configurations and data requests now uses stored permissions. Unauthorized <code>/userdata</code> and <code>/data2</code> requests return HTTP 403.</li>
+<li>Tree visibility for V2 and V3 configurations and data requests now uses stored permissions.
+  Unauthorized <code>/userdata</code> and <code>/data2</code> requests return HTTP 403.</li>
 <li>Calls to configured <code>insight/action/...</code> and <code>insight/eam/rpc/...</code> actions are
   now checked against tree permissions. Calls without a matching grant or the
   required permission return HTTP 403. See the <a href="../update/">update steps</a> and
   the <a href="../../../5_configuration/dataModel/data-model/#remoteaction"><code>remote.action</code> URL format</a>.</li>
 <li>The technical user's EAM roles are replicated during role replication.</li>
+<li>The <code>loadTreeIds</code> and <code>distinct</code> methods are now available at
+  <code>POST /insight/data/query</code> for V3 trees using the Datasource Adapter.</li>
 </ul>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Action permissions require a new <code>ActionGrant</code> database table and a fresh
   configuration upload. Remove <code>gateway.forward.insight.eam.rpc</code> from existing
   properties if present. See the <a href="../update/">update steps</a>.</li>
-<li>The technical user now needs roles that grant access to the required trees. Check its replicated roles; missing roles cause <code>/userdata</code> and <code>/data2</code> requests to fail. See <a href="../../../6_operating-manual/replicateRoles/replicateRoles/">Role Replication</a>.</li>
-<li>The Maximo connector no longer exposes its <code>/auth</code> and <code>/config</code> endpoints. Route configuration requests to the V3 server.</li>
-<li>This version requires a new version of the <a href="../../../2_installation/client/electron/">Electron client</a> for technical reasons. Update the Electron client together with the server.</li>
+<li>The technical user now needs roles that grant access to the required trees. Check its replicated
+  roles; missing roles cause <code>/userdata</code> and <code>/data2</code> requests to fail.
+  See <a href="../../../6_operating-manual/replicateRoles/replicateRoles/">Role Replication</a>.</li>
+<li>The Maximo connector no longer exposes its <code>/auth</code> and <code>/config</code> endpoints. Route configuration
+  requests to the V3 server.</li>
+<li>This version requires a new version of
+  the <a href="../../../2_installation/client/electron/">Electron client</a> for technical reasons. Update the
+  Electron client together with the server.</li>
 </ul>
 
 

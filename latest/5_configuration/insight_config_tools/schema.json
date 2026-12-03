@@ -688,6 +688,24 @@
             "type": "object",
             "description": "Node in the tree",
             "properties": {
+                "caching": {
+                    "type": "object",
+                    "description": "Server-side record cache for this node.",
+                    "properties": {
+                        "mode": {
+                            "enum": ["record"]
+                        },
+                        "constraint": {
+                            "type": "array",
+                            "description": "Use an empty array to cache all records for this node."
+                        },
+                        "lifetime": {
+                            "type": "string",
+                            "description": "Time after insertion, for example '30 minutes' or '10 hours'. The server default applies if omitted."
+                        }
+                    },
+                    "required": ["mode", "constraint"]
+                },
                 "loop": {
                     "type": "boolean",
                     "disabled": true,
