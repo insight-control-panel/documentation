@@ -606,6 +606,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#decide-on-the-groovy-runtime-in-maximo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Decide on the Groovy Runtime in Maximo
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remove-the-legacy-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the Legacy Web Client
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remove-the-mas-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the MAS Proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2464,6 +2497,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../2_installation/container/database-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Database Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../2_installation/container/configuration/" class="md-nav__link">
         
   
@@ -2529,10 +2589,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_3_5" id="__nav_2_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3_6" id="__nav_2_3_6_label" tabindex="0">
             
   
   
@@ -2549,8 +2609,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3313,33 +3373,6 @@
     
   
   MAS OpenID Connect
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../2_installation/connectors/maximo/mas_proxy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  MAS Proxy
 
     
   </span>
@@ -10381,6 +10414,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#decide-on-the-groovy-runtime-in-maximo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Decide on the Groovy Runtime in Maximo
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remove-the-legacy-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the Legacy Web Client
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remove-the-mas-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the MAS Proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10420,6 +10486,48 @@ fields at runtime.</p>
 <p>Ensure the technical and self-service users have replicated roles
 and matching tree permissions where they access data. See
 <a href="../../../6_operating-manual/replicateRoles/replicateRoles/">Role Replication</a>.</p>
+<h2 id="decide-on-the-groovy-runtime-in-maximo">Decide on the Groovy Runtime in Maximo<a class="headerlink" href="#decide-on-the-groovy-runtime-in-maximo" title="Permanent link">&para;</a></h2>
+<p>Insight no longer ships a Groovy runtime with the Maximo connector. Each project must
+decide for its own Maximo/MAS environment whether a Groovy runtime is required and which
+version is used.</p>
+<ol>
+<li>Check whether your Maximo automation scripts run with the Groovy version provided
+   by your Maximo installation.</li>
+<li>Decide per project whether an additional Groovy runtime is required:<ul>
+<li><strong>Not required:</strong> remove the formerly shipped Groovy jars from
+  <code>applications/maximo/lib</code> of your Maximo installation:<ul>
+<li><code>groovy-*.jar</code></li>
+<li><code>groovy-datetime-*.jar</code></li>
+<li><code>groovy-json-*.jar</code></li>
+<li><code>groovy-jsr223-*.jar</code></li>
+</ul>
+</li>
+<li><strong>Required:</strong> decide which Groovy version your project uses, provide it in
+  <code>applications/maximo/lib</code> yourself and maintain it for future updates. Insight
+  no longer ships or updates these jars.</li>
+</ul>
+</li>
+<li>Verify that your automation scripts run with the selected Groovy version. See
+   <a href="../../../5_configuration/maximoAutomationscript/maximoAutomationscript/">Maximo automation scripts</a>.</li>
+</ol>
+<h2 id="remove-the-legacy-web-client">Remove the Legacy Web Client<a class="headerlink" href="#remove-the-legacy-web-client" title="Permanent link">&para;</a></h2>
+<p>The legacy web client <code>insight-web</code> is no longer delivered. <code>/insight/web</code> is no longer
+accessible, <code>/insight/client</code> is the replacement and <code>/insight/mobile</code> is unaffected.</p>
+<ol>
+<li>Move all links and entry points from <code>/insight/web</code> to <code>/insight/client</code>.</li>
+<li>Remove the legacy <code>insight/web</code> directory from your web server. See
+   <a href="../../../2_installation/client/client-setup/">Client Setup</a>.</li>
+</ol>
+<h2 id="remove-the-mas-proxy">Remove the MAS Proxy<a class="headerlink" href="#remove-the-mas-proxy" title="Permanent link">&para;</a></h2>
+<p>The MAS Proxy is no longer provided and the <code>rodias.azurecr.io/mas-proxy</code> image is no
+longer published. Embedding the MAS Manage application in the Insight Control Panel
+through the proxy is no longer supported.</p>
+<ol>
+<li>Remove the MAS Proxy deployment, service and the ingress routes for the proxy
+   hostnames from your environment if present.</li>
+<li>Ensure <code>oidc.server</code> in <code>insight.properties</code> points directly to your auth server
+   if it was configured via proxy hostnames.</li>
+</ol>
 
 
 

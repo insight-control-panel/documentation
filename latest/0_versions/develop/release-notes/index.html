@@ -2462,6 +2462,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../2_installation/container/database-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Database Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../2_installation/container/configuration/" class="md-nav__link">
         
   
@@ -2527,10 +2554,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_3_5" id="__nav_2_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3_6" id="__nav_2_3_6_label" tabindex="0">
             
   
   
@@ -2547,8 +2574,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3311,33 +3338,6 @@
     
   
   MAS OpenID Connect
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../2_installation/connectors/maximo/mas_proxy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  MAS Proxy
 
     
   </span>
@@ -10420,6 +10420,41 @@
 <li>This version requires a new version of
   the <a href="../../../2_installation/client/electron/">Electron client</a> for technical reasons. Update the
   Electron client together with the server.</li>
+<li>The legacy web client <code>insight-web</code> is no longer delivered and <code>/insight/web</code> is no longer
+  accessible. The current client under <code>/insight/client</code> is the replacement, <code>/insight/mobile</code>
+  is unaffected. The <code>insight-web-&lt;version&gt;.zip</code> is no longer part of the delivery and the
+  <code>insight-clients</code> image no longer contains the legacy web client. Move all links and entry
+  points from <code>/insight/web</code> to <code>/insight/client</code> and remove the legacy <code>insight/web</code>
+  directory from your web server. See
+  <a href="../../../2_installation/client/client-setup/">Client Setup</a> and the
+  <a href="../update/">update steps</a>.</li>
+<li>The container images <code>insight-db</code> (preconfigured MariaDB), <code>insight-open</code> and <code>insight-sap</code>
+  are no longer built and published:<ul>
+<li><strong>Database:</strong> migrate to the official MariaDB image (<code>mariadb:10</code>) or use an existing
+  database cluster. The databases and the database user formerly created by the
+  <code>insight-db</code> image must be set up once. See
+  <a href="../../../2_installation/container/database-setup/">Database Setup</a>.</li>
+<li><strong><code>insight-open</code> and <code>insight-sap</code>:</strong> migrate these environments to the standard
+  <a href="../../../2_installation/container/images/"><code>insight</code> image</a> or to the
+  <a href="../../../2_installation/container/scalable/scalable/">scalable setup</a>.</li>
+</ul>
+</li>
+<li>The Maximo connector no longer ships a Groovy runtime:<ul>
+<li>Maximo automation scripts are executed with the Groovy version provided by your
+  Maximo installation.</li>
+<li>Each project must decide whether its Maximo/MAS environment needs its own Groovy
+  runtime and which version is used after updating to version 38.0 or later.</li>
+<li>Remove the formerly shipped Groovy jars from your Maximo installation as part of
+  the update if no own Groovy runtime is required. See the
+  <a href="../update/">update steps</a> and the
+  <a href="../../../5_configuration/maximoAutomationscript/maximoAutomationscript/">Maximo automation scripts</a>.</li>
+</ul>
+</li>
+<li>The MAS Proxy is no longer provided. The <code>rodias.azurecr.io/mas-proxy</code> image is no
+  longer published and embedding the MAS Manage application in the Insight Control
+  Panel through the proxy is no longer supported. Remove the MAS Proxy deployment,
+  service and ingress routes from your environment if present. See the
+  <a href="../update/">update steps</a>.</li>
 </ul>
 
 

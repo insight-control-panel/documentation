@@ -1,6 +1,7 @@
 nav:
     - basic.md
     - images.md
+    - database-setup.md
     - configuration.md
     - simplified.md
     - scalable

@@ -14,7 +14,7 @@
         <link rel="prev" href="../basic/">
       
       
-        <link rel="next" href="../configuration/">
+        <link rel="next" href="../database-setup/">
       
       
         
@@ -2529,6 +2529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../database-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Database Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -2594,10 +2621,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_3_5" id="__nav_2_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_3_6" id="__nav_2_3_6_label" tabindex="0">
             
   
   
@@ -2614,8 +2641,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3_5">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3378,33 +3405,6 @@
     
   
   MAS OpenID Connect
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../connectors/maximo/mas_proxy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  MAS Proxy
 
     
   </span>
@@ -10556,12 +10556,6 @@ As an alternative we offer a nightly build available as <code>SNAPSHOT</code> ta
 <td>Default middleware image</td>
 </tr>
 <tr>
-<td><em>rodias.azurecr.io/insight-open</em></td>
-<td style="text-align: left;">Full, Middleware</td>
-<td style="text-align: center;"></td>
-<td>Middleware image, prepared for openTALOS environments</td>
-</tr>
-<tr>
 <td><em>rodias.azurecr.io/insight-clients</em></td>
 <td style="text-align: left;">Client</td>
 <td style="text-align: center;">✅</td>
@@ -10580,7 +10574,7 @@ As an alternative we offer a nightly build available as <code>SNAPSHOT</code> ta
 <td>Infor/HxGN adpter for connecting HxGN cloud backends</td>
 </tr>
 <tr>
-<td><em>rodias.azurecr.io/insight-sap</em></td>
+<td><em>rodias.azurecr.io/insight-sap-adapter</em></td>
 <td style="text-align: left;">Adapter</td>
 <td style="text-align: center;">✅</td>
 <td>SAP adapter for connecting SAP backends</td>
@@ -10632,9 +10626,12 @@ connector ZIP archives for deployment. The archives are located at the root of t
 For example from an already existing database cluster.</p>
 <h3 id="database">Database<a class="headerlink" href="#database" title="Permanent link">&para;</a></h3>
 <ul>
-<li><em>rodias.azurecr.io/insight-db</em></li>
+<li><em>mariadb:10</em> (official <a href="https://hub.docker.com/_/mariadb">MariaDB image</a>)</li>
 </ul>
-<p>Preconfigured MariaDB image, based on MariaDB 10.x, for persisting data created by the Insight middleware.
+<p>MariaDB 10.x for persisting data created by the Insight middleware.
+The formerly provided preconfigured image <em>insight-db</em> is no longer shipped.
+Set up the required databases and the database user once as described in
+<a href="../database-setup/">Database Setup</a>, or use an already existing database cluster.
 See <a href="https://hub.docker.com/_/mariadb">MariaDB image 10x.</a> for specific configuration options.</p>
 <h3 id="elasticsearch">Elasticsearch<a class="headerlink" href="#elasticsearch" title="Permanent link">&para;</a></h3>
 <ul>
