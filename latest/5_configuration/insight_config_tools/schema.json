@@ -3247,6 +3247,11 @@
                             "type": "boolean",
                             "description": "If true, the HTML tags will be removed before indexing. This is useful for attributes that contain HTML content.",
                             "default": true
+                        },
+                        "toarray": {
+                            "type": "boolean",
+                            "description": "If true, the indexer splits a string value at each semicolon followed by a space and stores the result as an array in Elasticsearch.",
+                            "default": false
                         }
                     }
                 },
