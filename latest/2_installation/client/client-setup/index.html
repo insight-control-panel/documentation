@@ -3669,7 +3669,7 @@
   <span class="md-ellipsis">
     
   
-  Using Insight Web
+  Using Insight Client
 
     
   </span>
@@ -4235,17 +4235,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Install or Update
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legacy-insight-web-update-deprecated-from-v360" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Legacy <code>insight-web</code> Update (Deprecated from v36.0)
       </span>
     </span>
   </a>
@@ -10430,17 +10419,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#legacy-insight-web-update-deprecated-from-v360" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Legacy <code>insight-web</code> Update (Deprecated from v36.0)
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#configure-insightclient-alias" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10526,15 +10504,6 @@
 <p>Example target:</p>
 <div class="highlight"><pre><span></span><code>&lt;httpd-server&gt;/htdocs/insight/mobile
 </code></pre></div>
-<h2 id="legacy-insight-web-update-deprecated-from-v360">Legacy <code>insight-web</code> Update (Deprecated from v36.0)<a class="headerlink" href="#legacy-insight-web-update-deprecated-from-v360" title="Permanent link">&para;</a></h2>
-<p>For existing installations still using Insight-Web:</p>
-<ol>
-<li>Rename existing <code>&lt;httpd-server&gt;/htdocs/insight/web</code> (backup).</li>
-<li>Extract <code>insight-web-&lt;version&gt;.zip</code> into <code>&lt;httpd-server&gt;/htdocs/insight</code>.</li>
-</ol>
-<p>Migration note:
-- Keep <code>/insight/web</code> only as long as required for transition.
-- Move browser usage and links to <code>/insight/client</code>.</p>
 <h2 id="configure-insightclient-alias">Configure <code>/insight/client</code> Alias<a class="headerlink" href="#configure-insightclient-alias" title="Permanent link">&para;</a></h2>
 <p>Expose <code>/insight/client</code> via reverse proxy and map it to <code>/insight/mobile</code>.</p>
 <h3 id="apache-example">Apache (example)<a class="headerlink" href="#apache-example" title="Permanent link">&para;</a></h3>
@@ -10545,7 +10514,7 @@
 <span class="na">RewriteRule ^insight/client(.*)$ /insight/mobile$1 [L]</span>
 </code></pre></div>
 <h3 id="kubernetes-ingress-example">Kubernetes Ingress (example)<a class="headerlink" href="#kubernetes-ingress-example" title="Permanent link">&para;</a></h3>
-<p>Expose <code>/insight/client</code> via your ingress from the insight-client pod.</p>
+<p>Expose <code>/insight/client</code> via your ingress from the insight-clients pod.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
 <span class="nt">metadata</span><span class="p">:</span>
@@ -10572,13 +10541,12 @@
 <span class="w">                                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">insight-clients</span>
 </code></pre></div>
 <h3 id="traefik-example">Traefik (example)<a class="headerlink" href="#traefik-example" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.clients.rule=Host(`${DOMAINNAME}`) &amp;&amp; PathPrefix(`/insight/web`,`/insight/mobile`,`/insight/client`)</span>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik.http.routers.clients.rule=Host(`${DOMAINNAME}`) &amp;&amp; PathPrefix(`/insight/mobile`,`/insight/client`)</span>
 </code></pre></div>
 <h2 id="validation-after-deployment">Validation After Deployment<a class="headerlink" href="#validation-after-deployment" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Verify login and startup with <code>/insight/mobile</code>.</li>
 <li>Verify browser entry with <code>/insight/client</code>.</li>
-<li>If still in migration phase, verify <code>/insight/web</code> and plan its removal.</li>
 </ul>
 
 

@@ -3664,7 +3664,7 @@
   <span class="md-ellipsis">
     
   
-  Using Insight Web
+  Using Insight Client
 
     
   </span>
@@ -4676,17 +4676,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Update Insight Connector
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#update-insight-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Update Insight Web
       </span>
     </span>
   </a>
@@ -10400,17 +10389,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#update-insight-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Update Insight Web
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#update-insight-mobile" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10481,13 +10459,6 @@ Please also regard additional steps while updating a major release.</p>
 </div>
 </div>
 </div>
-<h2 id="update-insight-web">Update Insight Web<a class="headerlink" href="#update-insight-web" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Rename existing <code>&lt;httpd-server&gt;\htdocs\insight\web</code></li>
-<li>Extract <code>Insight-web-\&lt;version&gt;.zip</code> into <code>&lt;httpd-server&gt;\htdocs\insight</code></li>
-<li>Copy <code>config.json</code> from saved folder to new <code>insight\web</code> folder</li>
-<li>Copy also <code>customized.css</code> if exists</li>
-</ul>
 <h2 id="update-insight-mobile">Update Insight Mobile<a class="headerlink" href="#update-insight-mobile" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Rename existing <code>&lt;httpd-server&gt;\htdocs\insight\mobile</code></li>
@@ -10549,7 +10520,7 @@ Please also regard additional steps while updating a major release.</p>
 <ul>
 <li>Check Urls for Indexer http://localhost:8080/insight-indexer-new</li>
 <li>Check login for technical user http://localhost:8080/insight-auth/technical-user/auth-headers</li>
-<li>Check login to <strong>insight/mobile, insight/web</strong>.</li>
+<li>Check login to <strong>insight/mobile</strong> (browser entry via <strong>/insight/client</strong>).</li>
 </ul>
 
 
