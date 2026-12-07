@@ -7871,6 +7871,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Field
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -10511,6 +10522,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Field
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -11245,6 +11267,16 @@ block the already completed status transition.</p>
 <td>object</td>
 </tr>
 <tr>
+<td><code>fieldMatch</code></td>
+<td>matches the value to a sibling <code>field</code> node (e.g. INSPFIELD) to reuse its <code>type</code>/<code>label</code>/<code>required</code>/etc. configuration for multiple values. See <code>fieldMatch</code></td>
+<td>object</td>
+</tr>
+<tr>
+<td><code>fieldOverride</code></td>
+<td>overrides single properties (e.g. <code>type</code>) of the matched field's configuration with configuration that references attributes/children of the value record. See <code>fieldMatch</code></td>
+<td>object</td>
+</tr>
+<tr>
 <td><code>sortBy</code></td>
 <td>defines the order of the values within a page. See <code>sortBy</code></td>
 <td>object</td>
@@ -11348,7 +11380,7 @@ block the already completed status transition.</p>
 </table>
 <!-- prettier-ignore-end -->
 
-<div class="tabbed-set tabbed-alternate" data-tabs="2:16"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><input id="__tabbed_2_10" name="__tabbed_2" type="radio" /><input id="__tabbed_2_11" name="__tabbed_2" type="radio" /><input id="__tabbed_2_12" name="__tabbed_2" type="radio" /><input id="__tabbed_2_13" name="__tabbed_2" type="radio" /><input id="__tabbed_2_14" name="__tabbed_2" type="radio" /><input id="__tabbed_2_15" name="__tabbed_2" type="radio" /><input id="__tabbed_2_16" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">value</label><label for="__tabbed_2_2">type</label><label for="__tabbed_2_3">widget</label><label for="__tabbed_2_4">label</label><label for="__tabbed_2_5">tooltip</label><label for="__tabbed_2_6">labelBeside</label><label for="__tabbed_2_7">labelWithoutOpacity</label><label for="__tabbed_2_8">warnIcon</label><label for="__tabbed_2_9">multiValue</label><label for="__tabbed_2_10">actionIcon</label><label for="__tabbed_2_11">pageMatch</label><label for="__tabbed_2_12">sortBy</label><label for="__tabbed_2_13">options</label><label for="__tabbed_2_14">suffix</label><label for="__tabbed_2_15">withoutValue</label><label for="__tabbed_2_16">selectFromTree</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:17"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><input id="__tabbed_2_10" name="__tabbed_2" type="radio" /><input id="__tabbed_2_11" name="__tabbed_2" type="radio" /><input id="__tabbed_2_12" name="__tabbed_2" type="radio" /><input id="__tabbed_2_13" name="__tabbed_2" type="radio" /><input id="__tabbed_2_14" name="__tabbed_2" type="radio" /><input id="__tabbed_2_15" name="__tabbed_2" type="radio" /><input id="__tabbed_2_16" name="__tabbed_2" type="radio" /><input id="__tabbed_2_17" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">value</label><label for="__tabbed_2_2">type</label><label for="__tabbed_2_3">widget</label><label for="__tabbed_2_4">label</label><label for="__tabbed_2_5">tooltip</label><label for="__tabbed_2_6">labelBeside</label><label for="__tabbed_2_7">labelWithoutOpacity</label><label for="__tabbed_2_8">warnIcon</label><label for="__tabbed_2_9">multiValue</label><label for="__tabbed_2_10">actionIcon</label><label for="__tabbed_2_11">pageMatch</label><label for="__tabbed_2_12">fieldMatch</label><label for="__tabbed_2_13">sortBy</label><label for="__tabbed_2_14">options</label><label for="__tabbed_2_15">suffix</label><label for="__tabbed_2_16">withoutValue</label><label for="__tabbed_2_17">selectFromTree</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ul>
@@ -11581,6 +11613,7 @@ block the already completed status transition.</p>
 <li>alternatively the key/value pair can be configured in <code>mapping</code>. Then <code>grouping</code> and <code>title</code> are available</li>
 <li><code>grouping</code> groups the values within a page. Either <code>attribute</code> (attribute of the value record) or <code>value</code> (text with variables)</li>
 <li><code>title.value</code> is the title of the page as text with variables</li>
+<li><code>source</code> optional, defines which record the match variables (e.g. <code>${GROUPID}</code>) are resolved against: <code>value</code> (default), <code>section</code> (the record matched via <code>sectionMatch</code>) or <code>field</code> (the record matched via <code>fieldMatch</code>). Use this to avoid an unnecessary join on the value node if the matching attribute is already present on the <code>sectionMatch</code>/<code>fieldMatch</code> record. <code>source</code> is a property of <code>pageMatch</code> itself (a sibling of <code>mapping</code>, not nested inside it) and applies regardless of whether <code>mapping</code> is used</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">"pageMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -11591,6 +11624,30 @@ block the already completed status transition.</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${GROUPNAME}"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">"pageMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"section"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"GROUPID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${GROUPID}"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<ul>
+<li><code>fieldMatch</code> matches the value record to a sibling <code>field</code> node (e.g. INSPFIELD), to reuse its <code>type</code>/<code>label</code>/<code>required</code>/etc. configuration for multiple values that reference the same field. Key/value pairs work like <code>sectionMatch</code>: the key is the attribute of the field record, the value a text with variables to match it, e.g. <code>"INSPFIELDNUM": "${INSPFIELDNUM}"</code></li>
+<li>the matched field record's attributes are merged onto the value record (field attributes first, then the value record's own attributes), and the field's <code>wizard.field</code> configuration is merged with the value's <code>wizard.value</code> configuration</li>
+<li><code>fieldOverride</code> overrides single properties (e.g. <code>type</code>) of the matched field's configuration. Use it for configuration that needs to reference attributes/children of the value record instead of the field record, since those don't exist on the field record</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">"fieldMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"INSPFIELDNUM"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${INSPFIELDNUM}"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"REVISION"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${REVISION}"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"fieldOverride"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meter/METERTYPE"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 </code></pre></div>
@@ -11884,6 +11941,39 @@ block the already completed status transition.</p>
 <span class="w">    </span><span class="nt">"readonly"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"return record.properties.formulaAttribute ? true : false;"</span>
 <span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="field">Field<a class="headerlink" href="#field" title="Permanent link">&para;</a></h3>
+<p>The <strong>wizard field</strong> configuration is a children of the root node. It is matched to <strong>value</strong> records via
+<code>fieldMatch</code> (configured on the value node, see <a href="#value">fieldMatch</a>), to reuse its configuration for
+multiple values that reference the same field (e.g. several answer records that all reference the same
+INSPFIELD).</p>
+<p>The <strong>field</strong> configuration has the same properties as <a href="#value">value</a>, except for <code>pageMatch</code>,
+<code>sectionMatch</code>, <code>fieldMatch</code>, <code>fieldOverride</code> and <code>sortBy</code>, which only apply to the value node itself.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"wizard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"attributeIdent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INSPFIELDNUM"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FIELDTYPE"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"String"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"TR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"SOD"</span><span class="p">,</span><span class="w"> </span><span class="s2">"SO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"MO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"MOD"</span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"Decimal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"SE"</span><span class="p">,</span><span class="w"> </span><span class="s2">"MM"</span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"Date"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"DO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"DT"</span><span class="p">,</span><span class="w"> </span><span class="s2">"TO"</span><span class="p">],</span>
+<span class="w">          </span><span class="nt">"Boolean"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boolean"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DESCRIPTION"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REQUIRED"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
