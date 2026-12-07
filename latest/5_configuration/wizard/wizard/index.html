@@ -11245,6 +11245,11 @@ block the already completed status transition.</p>
 <td>object</td>
 </tr>
 <tr>
+<td><code>sortBy</code></td>
+<td>defines the order of the values within a page. See <code>sortBy</code></td>
+<td>object</td>
+</tr>
+<tr>
 <td><code>value</code></td>
 <td>of the input. See <code>value</code></td>
 <td>object</td>
@@ -11343,7 +11348,7 @@ block the already completed status transition.</p>
 </table>
 <!-- prettier-ignore-end -->
 
-<div class="tabbed-set tabbed-alternate" data-tabs="2:15"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><input id="__tabbed_2_10" name="__tabbed_2" type="radio" /><input id="__tabbed_2_11" name="__tabbed_2" type="radio" /><input id="__tabbed_2_12" name="__tabbed_2" type="radio" /><input id="__tabbed_2_13" name="__tabbed_2" type="radio" /><input id="__tabbed_2_14" name="__tabbed_2" type="radio" /><input id="__tabbed_2_15" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">value</label><label for="__tabbed_2_2">type</label><label for="__tabbed_2_3">widget</label><label for="__tabbed_2_4">label</label><label for="__tabbed_2_5">tooltip</label><label for="__tabbed_2_6">labelBeside</label><label for="__tabbed_2_7">labelWithoutOpacity</label><label for="__tabbed_2_8">warnIcon</label><label for="__tabbed_2_9">multiValue</label><label for="__tabbed_2_10">actionIcon</label><label for="__tabbed_2_11">pageMatch</label><label for="__tabbed_2_12">options</label><label for="__tabbed_2_13">suffix</label><label for="__tabbed_2_14">withoutValue</label><label for="__tabbed_2_15">selectFromTree</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:16"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><input id="__tabbed_2_10" name="__tabbed_2" type="radio" /><input id="__tabbed_2_11" name="__tabbed_2" type="radio" /><input id="__tabbed_2_12" name="__tabbed_2" type="radio" /><input id="__tabbed_2_13" name="__tabbed_2" type="radio" /><input id="__tabbed_2_14" name="__tabbed_2" type="radio" /><input id="__tabbed_2_15" name="__tabbed_2" type="radio" /><input id="__tabbed_2_16" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">value</label><label for="__tabbed_2_2">type</label><label for="__tabbed_2_3">widget</label><label for="__tabbed_2_4">label</label><label for="__tabbed_2_5">tooltip</label><label for="__tabbed_2_6">labelBeside</label><label for="__tabbed_2_7">labelWithoutOpacity</label><label for="__tabbed_2_8">warnIcon</label><label for="__tabbed_2_9">multiValue</label><label for="__tabbed_2_10">actionIcon</label><label for="__tabbed_2_11">pageMatch</label><label for="__tabbed_2_12">sortBy</label><label for="__tabbed_2_13">options</label><label for="__tabbed_2_14">suffix</label><label for="__tabbed_2_15">withoutValue</label><label for="__tabbed_2_16">selectFromTree</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ul>
@@ -11592,6 +11597,26 @@ block the already completed status transition.</p>
 </div>
 <div class="tabbed-block">
 <ul>
+<li><code>attribute</code> mandatory string, the attribute which defines the order</li>
+<li><code>descending</code> optional boolean, default = false, list high values before low values</li>
+<li><code>source</code> optional, defines which record the <code>attribute</code> is read from: <code>value</code> (default), <code>section</code> (the record matched via <code>sectionMatch</code>) or <code>field</code> (the record matched via <code>fieldMatch</code>)</li>
+<li><code>thenBy</code> optional, subordinated ordering definition of the same shape (recursion)</li>
+</ul>
+<p>This <code>sortBy</code> is independent of the general, node-level <a href="../../dataModel/data-model/#sortby"><code>sortBy</code></a> and
+  additionally allows ordering by attributes of the matched section/field record via <code>source</code>. If
+  <code>wizard.value.sortBy</code> is not configured, the value node's general <code>sortBy</code> is used as a fallback.</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">"sortBy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GROUPSEQ"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"section"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"thenBy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SEQUENCE"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<ul>
 <li><code>mapping</code> defines the options per field type. The key is the value of the <code>type</code> attribute (or of the attribute configured in <code>options.attribute</code>)<ul>
 <li><code>hint</code> is the source of the options: <code>&lt;child node name&gt;;&lt;attribute name&gt;</code>. The child node provides the option records, the attribute the option value. Variables like <code>${MAXDOMAIN/DOMAINTYPE}</code> are replaced with the values of the record</li>
 <li><code>info</code> attribute of the option record with additional information</li>
@@ -11676,6 +11701,14 @@ block the already completed status transition.</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"sectionMatch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"INSPQUESTIONNUM"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${INSPQUESTIONNUM}"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"sortBy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GROUPSEQ"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"section"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"thenBy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SEQUENCE"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field"</span>
+<span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INSPFIELD/FIELDTYPE"</span><span class="p">,</span>
