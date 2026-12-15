@@ -7565,6 +7565,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sticky-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sticky columns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#input-styling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10782,6 +10793,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sticky-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sticky columns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#input-styling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -11207,6 +11229,20 @@
 <td><code>undefined</code></td>
 </tr>
 <tr>
+<td></td>
+<td><code>left</code></td>
+<td></td>
+<td>Names of the columns which are pinned to the left edge when the table scrolls horizontally. See <a href="#sticky-columns">Sticky columns</a>.</td>
+<td><code>undefined</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>right</code></td>
+<td></td>
+<td>Names of the columns which are pinned to the right edge when the table scrolls horizontally. See <a href="#sticky-columns">Sticky columns</a>.</td>
+<td><code>undefined</code></td>
+</tr>
+<tr>
 <td><code>filterTriggerOnEnter</code></td>
 <td></td>
 <td></td>
@@ -11413,7 +11449,7 @@
 </table>
 <div class="admonition abstract">
 <p class="admonition-title">configuration snippets</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:20"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><input id="__tabbed_1_8" name="__tabbed_1" type="radio" /><input id="__tabbed_1_9" name="__tabbed_1" type="radio" /><input id="__tabbed_1_10" name="__tabbed_1" type="radio" /><input id="__tabbed_1_11" name="__tabbed_1" type="radio" /><input id="__tabbed_1_12" name="__tabbed_1" type="radio" /><input id="__tabbed_1_13" name="__tabbed_1" type="radio" /><input id="__tabbed_1_14" name="__tabbed_1" type="radio" /><input id="__tabbed_1_15" name="__tabbed_1" type="radio" /><input id="__tabbed_1_16" name="__tabbed_1" type="radio" /><input id="__tabbed_1_17" name="__tabbed_1" type="radio" /><input id="__tabbed_1_18" name="__tabbed_1" type="radio" /><input id="__tabbed_1_19" name="__tabbed_1" type="radio" /><input id="__tabbed_1_20" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pageSize</label><label for="__tabbed_1_2">pageSizeOptions</label><label for="__tabbed_1_3">edit</label><label for="__tabbed_1_4">hideCsvDownload</label><label for="__tabbed_1_5">hideSorter</label><label for="__tabbed_1_6">useSelectedItems</label><label for="__tabbed_1_7">filterDelay</label><label for="__tabbed_1_8">loadAll</label><label for="__tabbed_1_9">collapse</label><label for="__tabbed_1_10">filterTriggerOnEnter</label><label for="__tabbed_1_11">useCache</label><label for="__tabbed_1_12">columnMinSize</label><label for="__tabbed_1_13">header</label><label for="__tabbed_1_14">border</label><label for="__tabbed_1_15">suppressDoubleClick</label><label for="__tabbed_1_16">inputStyle</label><label for="__tabbed_1_17">sumRow</label><label for="__tabbed_1_18">columnConfiguration</label><label for="__tabbed_1_19">filterPopup</label><label for="__tabbed_1_20">datagrid</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:21"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><input id="__tabbed_1_8" name="__tabbed_1" type="radio" /><input id="__tabbed_1_9" name="__tabbed_1" type="radio" /><input id="__tabbed_1_10" name="__tabbed_1" type="radio" /><input id="__tabbed_1_11" name="__tabbed_1" type="radio" /><input id="__tabbed_1_12" name="__tabbed_1" type="radio" /><input id="__tabbed_1_13" name="__tabbed_1" type="radio" /><input id="__tabbed_1_14" name="__tabbed_1" type="radio" /><input id="__tabbed_1_15" name="__tabbed_1" type="radio" /><input id="__tabbed_1_16" name="__tabbed_1" type="radio" /><input id="__tabbed_1_17" name="__tabbed_1" type="radio" /><input id="__tabbed_1_18" name="__tabbed_1" type="radio" /><input id="__tabbed_1_19" name="__tabbed_1" type="radio" /><input id="__tabbed_1_20" name="__tabbed_1" type="radio" /><input id="__tabbed_1_21" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pageSize</label><label for="__tabbed_1_2">pageSizeOptions</label><label for="__tabbed_1_3">edit</label><label for="__tabbed_1_4">hideCsvDownload</label><label for="__tabbed_1_5">hideSorter</label><label for="__tabbed_1_6">useSelectedItems</label><label for="__tabbed_1_7">filterDelay</label><label for="__tabbed_1_8">loadAll</label><label for="__tabbed_1_9">collapse</label><label for="__tabbed_1_10">sticky</label><label for="__tabbed_1_11">filterTriggerOnEnter</label><label for="__tabbed_1_12">useCache</label><label for="__tabbed_1_13">columnMinSize</label><label for="__tabbed_1_14">header</label><label for="__tabbed_1_15">border</label><label for="__tabbed_1_16">suppressDoubleClick</label><label for="__tabbed_1_17">inputStyle</label><label for="__tabbed_1_18">sumRow</label><label for="__tabbed_1_19">columnConfiguration</label><label for="__tabbed_1_20">filterPopup</label><label for="__tabbed_1_21">datagrid</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -11470,6 +11506,15 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"collapse"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"sticky"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"left"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"NAME"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"right"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"STATUS"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 </div>
@@ -11723,6 +11768,32 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<h2 id="sticky-columns">Sticky columns<a class="headerlink" href="#sticky-columns" title="Permanent link">&para;</a></h2>
+<p>Tables with many columns scroll horizontally. Columns listed in <code>sticky.left</code> or <code>sticky.right</code> are moved to the left or
+right edge of the table and stay visible while the rest of the table scrolls. Sticky columns are shown together with the
+header, the subheader and the sum row.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"sticky"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"left"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"NAME"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"right"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"STATUS"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Sticky columns are always placed at the edges, in their configured column order, even if the column configuration is used.</li>
+<li>In the <a href="../../columnConfiguration/column-configuration/">column configuration</a> sticky columns are marked with a pin icon, shown at the top (left) or bottom (right) and can neither be hidden nor moved.</li>
+<li>A column configured in both <code>left</code> and <code>right</code> is pinned to the left. Unknown column names are ignored.</li>
+<li>A header group is pinned together with its label if all of its visible columns are sticky on the same side. Otherwise
+  the sticky column is shown with an empty group cell and the group label stays above the remaining columns.</li>
+<li>A shadow marks the inner edge of a sticky area while content is scrolled underneath. Browsers without support for
+  scroll-driven animations (e.g. Safari before 26) show the sticky columns without shadow.</li>
+<li>Sticky columns are never released automatically. On small screens they can leave little room for the scrolling
+  columns, so choose only a few narrow columns.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Column names</p>
+<p>Use unique column names. Columns with the same name cannot be pinned reliably.</p>
+</div>
 <h2 id="input-styling">Input styling<a class="headerlink" href="#input-styling" title="Permanent link">&para;</a></h2>
 <p>Example: <code>borderless</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
