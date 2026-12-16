@@ -3425,6 +3425,7 @@
                         "select",
                         "removeDocument",
                         "qr",
+                        "barcodeDialog",
                         "fileUpload",
                         "fileDownload",
                         "signature",
@@ -3596,6 +3597,36 @@
                                         "$ref": "#/definitions/barcode",
                                         "type": "object",
                                         "default": {}
+                                    },
+                                    "barcodeData": {
+                                        "type": "string",
+                                        "description": "For barcodeDialog, the required data to encode. Supports variable replacement."
+                                    },
+                                    "type": {
+                                        "description": "Barcode format to display. Defaults to CODE39.",
+                                        "enum": [
+                                            "CODE39",
+                                            "CODE128",
+                                            "CODE128A",
+                                            "CODE128B",
+                                            "CODE128C",
+                                            "EAN13",
+                                            "EAN8",
+                                            "EAN5",
+                                            "EAN2",
+                                            "UPC",
+                                            "UPCE",
+                                            "ITF14",
+                                            "ITF",
+                                            "MSI",
+                                            "MSI10",
+                                            "MSI11",
+                                            "MSI1010",
+                                            "MSI1110",
+                                            "CODE93",
+                                            "QRCODE"
+                                        ],
+                                        "default": "CODE39"
                                     },
                                     "multiselection": {
                                         "type": "boolean",
@@ -6329,7 +6360,11 @@
                                                 "properties": {
                                                     "by": {
                                                         "type": "string",
-                                                        "enum": ["label", "value", "id"],
+                                                        "enum": [
+                                                            "label",
+                                                            "value",
+                                                            "id"
+                                                        ],
                                                         "description": "Sort by label, value or id of the option."
                                                     },
                                                     "parseInt": {
