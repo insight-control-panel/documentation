@@ -2989,6 +2989,7 @@
                         "select",
                         "removeDocument",
                         "qr",
+                        "barcodeDialog",
                         "fileUpload",
                         "fileDownload",
                         "signature",
@@ -3109,6 +3110,36 @@
                                         "$ref": "#/definitions/barcode",
                                         "type": "object",
                                         "default": {}
+                                    },
+                                    "barcodeData": {
+                                        "type": "string",
+                                        "description": "For barcodeDialog, the required data to encode. Supports variable replacement."
+                                    },
+                                    "type": {
+                                        "description": "Barcode format to display. Defaults to CODE39.",
+                                        "enum": [
+                                            "CODE39",
+                                            "CODE128",
+                                            "CODE128A",
+                                            "CODE128B",
+                                            "CODE128C",
+                                            "EAN13",
+                                            "EAN8",
+                                            "EAN5",
+                                            "EAN2",
+                                            "UPC",
+                                            "UPCE",
+                                            "ITF14",
+                                            "ITF",
+                                            "MSI",
+                                            "MSI10",
+                                            "MSI11",
+                                            "MSI1010",
+                                            "MSI1110",
+                                            "CODE93",
+                                            "QRCODE"
+                                        ],
+                                        "default": "CODE39"
                                     },
                                     "multiselection": {
                                         "type": "boolean",
@@ -4344,6 +4375,1467 @@
                 }
             },
             "required": ["attribute"]
+        },
+        "ocr": {
+            "type": "object",
+            "description": "OCR (Optical Character Recognition): the device camera reads text and uses it to fill the attribute value (attribute) or to trigger filter actions (ocr menu action). Insight Mobile only (iOS and Android). The minimal configuration is an empty object.",
+            "properties": {
+                "split": {
+                    "description": "Defines how the recognized text is split for selection.",
+                    "type": "string",
+                    "enum": ["words", "lines"],
+                    "default": "lines"
+                },
+                "openSingleResult": {
+                    "description": "If only one result is found after splitting, it is accepted automatically without showing a selection list.",
+                    "type": "boolean"
+                },
+                "recordRequired": {
+                    "description": "The user must select an entry from the findInTree result list. The raw OCR text cannot be accepted directly.",
+                    "type": "boolean"
+                },
+                "postProcessor": {
+                    "description": "JavaScript function to transform the recognized text lines before they are shown for selection. 'lines' (array of strings) is injected and a modified array must be returned.",
+                    "type": "object",
+                    "properties": {
+                        "js": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "findInTree": {
+                    "description": "Searches for matching records in a tree for each OCR text candidate. Use ${ocrEachText} as placeholder for the current candidate in the filter.",
+                    "type": "object",
+                    "properties": {
+                        "tree": {
+                            "type": "string",
+                            "description": "Name of the tree to search in."
+                        },
+                        "node": {
+                            "type": "string",
+                            "description": "Name of the node within the tree."
+                        },
+                        "attribute": {
+                            "type": "string",
+                            "description": "The attribute to filter on."
+                        },
+                        "filter": {
+                            "type": "object",
+                            "description": "Filter criteria. Use ${ocrEachText} as placeholder for the current OCR candidate text."
+                        },
+                        "autoFill": {
+                            "type": "array",
+                            "description": "Fills additional attributes from the selected tree record.",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "src": {
+                                        "type": "string",
+                                        "description": "Attribute name in the matched tree record (source)."
+                                    },
+                                    "dst": {
+                                        "type": "string",
+                                        "description": "Attribute name in the current form (destination)."
+                                    }
+                                }
+                            },
+                            "default": []
+                        }
+                    }
+                },
+                "scanFrame": {
+                    "description": "Defines a custom rectangular scan frame. Only the area within the frame is analyzed by the OCR engine.",
+                    "type": "object",
+                    "properties": {
+                        "width": {
+                            "type": "number",
+                            "description": "Width in pixels"
+                        },
+                        "height": {
+                            "type": "number",
+                            "description": "Height in pixels"
+                        }
+                    }
+                },
+                "useNativeCamera": {
+                    "description": "Uses the native device camera instead of the integrated scanner.",
+                    "type": "boolean"
+                }
+            },
+            "default": {}
+        },
+        "wizardAttributeRef": {
+            "type": "object",
+            "description": "Reference to an attribute. The value is taken from the referenced attribute of the record.",
+            "properties": {
+                "attribute": {
+                    "type": "string",
+                    "description": "Name of the referenced attribute."
+                },
+                "hidden": {
+                    "type": "boolean",
+                    "description": "Hides the element."
+                }
+            },
+            "default": {
+                "attribute": ""
+            }
+        },
+        "wizardTooltip": {
+            "type": "object",
+            "description": "Can handle rich text and images (base64 formatted). Displayed by a notification mark which triggers a popup.",
+            "properties": {
+                "attribute": {
+                    "type": "string",
+                    "description": "Reference to the attribute containing the tooltip."
+                },
+                "existsAttribute": {
+                    "type": "string",
+                    "description": "Attribute that checks if a tooltip exists."
+                },
+                "sideLoad": {
+                    "type": "object",
+                    "description": "Reduces the traffic and improves the performance. The tooltip is loaded by clicking.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Reference to the attribute."
+                        },
+                        "fetchTree": {
+                            "type": "string",
+                            "description": "Defines the extra tree."
+                        },
+                        "fetchNode": {
+                            "type": "string",
+                            "description": "Defines the node."
+                        }
+                    }
+                }
+            }
+        },
+        "wizardWarnIcon": {
+            "type": "object",
+            "description": "Displays a warning icon next to the label.",
+            "properties": {
+                "attribute": {
+                    "type": "string",
+                    "description": "Attribute reference. Its value selects the mapping entry."
+                },
+                "mapping": {
+                    "type": "object",
+                    "description": "The keys are the different values of the referenced attribute.",
+                    "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                            "icon": {
+                                "$ref": "#/definitions/iconClass",
+                                "description": "The icon to be displayed."
+                            },
+                            "color": {
+                                "type": "string",
+                                "description": "Color of the icon (optional). Example: color-red"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "wizardCondition": {
+            "type": "object",
+            "description": "Condition comparing the entered value to a threshold.",
+            "properties": {
+                "threshold": {
+                    "type": "object",
+                    "description": "Value the entered value is compared with.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Attribute holding the threshold."
+                        },
+                        "formula": {
+                            "type": "string",
+                            "description": "Formula calculating the threshold. Variables like ${ATTRIBUTE} are replaced with values of the record."
+                        }
+                    }
+                },
+                "operator": {
+                    "type": "object",
+                    "description": "Comparison operator. Supported: >, <, >=, <=, =, !=",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Attribute holding the operator."
+                        },
+                        "value": {
+                            "type": "string",
+                            "description": "Fixed operator."
+                        }
+                    }
+                },
+                "message": {
+                    "type": "object",
+                    "description": "Custom message. Otherwise default messages are shown.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Attribute holding the message."
+                        },
+                        "value": {
+                            "type": "string",
+                            "description": "Fixed message."
+                        }
+                    }
+                },
+                "active": {
+                    "type": "object",
+                    "description": "JavaScript which decides whether the condition is active. Return true to activate. Parameters: object, record, userData, replaceObject",
+                    "properties": {
+                        "js": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "inverted": {
+                    "type": "boolean",
+                    "description": "Flips the logic: a success message is created if the condition is met, instead of an error when it is not met."
+                }
+            }
+        },
+        "wizardValueRef": {
+            "type": "object",
+            "description": "Reference to an attribute (attribute) or a text with variables (value).",
+            "properties": {
+                "attribute": {
+                    "type": "string",
+                    "description": "Name of the referenced attribute."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Text. Variables like ${ATTRIBUTE} are replaced with values of the record."
+                }
+            }
+        },
+        "wizardPrecondition": {
+            "type": "object",
+            "description": "Shows (visible) and/or requires (required) the value, page or section depending on the answer of another value of the same wizard. Configured at a child node of the value node (value), or at the page or section node.",
+            "properties": {
+                "preAttribute": {
+                    "type": "object",
+                    "description": "Identifies the value which is checked (attributeIdent of the value).",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Attribute holding the ident."
+                        },
+                        "value": {
+                            "type": "string",
+                            "description": "Ident as text with variables, e.g. ${valueRecord.ATTRIBUTE}."
+                        }
+                    }
+                },
+                "operator": {
+                    "type": "object",
+                    "description": "Comparison operator. Supported: >, <, >=, <=, =, !=, <>",
+                    "properties": {
+                        "attributes": {
+                            "type": "array",
+                            "description": "Attributes holding the operator. The first attribute with a value is used.",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "value": {
+                    "type": "object",
+                    "description": "Expected value.",
+                    "properties": {
+                        "attributes": {
+                            "type": "array",
+                            "description": "Attributes holding the expected value. The first attribute with a value is used.",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "range": {
+                    "type": "object",
+                    "description": "Range check with two operators and two values.",
+                    "properties": {
+                        "operator": {
+                            "type": "object",
+                            "properties": {
+                                "attribute1": {
+                                    "type": "string"
+                                },
+                                "attribute2": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "value": {
+                            "type": "object",
+                            "properties": {
+                                "attribute1": {
+                                    "type": "string"
+                                },
+                                "attribute2": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "formula": {
+                    "type": "object",
+                    "description": "Formula which has to be fulfilled instead of comparing a single value.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string",
+                            "description": "Attribute holding the formula."
+                        },
+                        "ident": {
+                            "type": "string",
+                            "description": "How to reference other fields of the same wizard. Example: REF${sequence}${fieldType}"
+                        }
+                    }
+                },
+                "visible": {
+                    "type": "object",
+                    "description": "Attribute of the precondition record. If it is set (truthy), the precondition controls the visibility. This is the default mode if neither visible nor required is set.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": {
+                    "type": "object",
+                    "description": "Attribute of the precondition record. If it is set (truthy), the precondition makes the value required.",
+                    "properties": {
+                        "attribute": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "preInfoText": {
+                    "$ref": "#/definitions/wizardValueRef",
+                    "description": "Info text shown at the checked value if the precondition is fulfilled."
+                },
+                "infoText": {
+                    "$ref": "#/definitions/wizardValueRef",
+                    "description": "Info text shown at the dependent value if the precondition is fulfilled."
+                }
+            }
+        },
+        "wizardCompleteAction": {
+            "type": "object",
+            "description": "Selection of actions that can be chosen when completing the wizard. Configured at a child node, the selected values are written as JSON array to the parent attribute.",
+            "properties": {
+                "label": {
+                    "$ref": "#/definitions/wizardAttributeRef",
+                    "description": "Attribute holding the label of the action."
+                },
+                "value": {
+                    "$ref": "#/definitions/wizardAttributeRef",
+                    "description": "Attribute holding the value of the action."
+                },
+                "parent": {
+                    "$ref": "#/definitions/wizardAttributeRef",
+                    "description": "Attribute of the main record which receives the selected values."
+                }
+            }
+        },
+        "wizardStatusMapping": {
+            "description": "Simple format: attribute value (or array of values). Extended format: configuration object.",
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "value": {
+                            "description": "The attribute value(s) for this status.",
+                            "type": ["string", "array"],
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "readonly": {
+                            "type": "object",
+                            "description": "Restricts editing based on a JavaScript condition (optional).",
+                            "properties": {
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript condition. If true, the wizard is readonly."
+                                },
+                                "message": {
+                                    "type": "string",
+                                    "description": "Message shown when the wizard is readonly."
+                                }
+                            }
+                        },
+                        "changedTo": {
+                            "type": "array",
+                            "description": "Transition buttons to change to another status (optional).",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "label": {
+                                        "type": "string",
+                                        "description": "Label of the transition button."
+                                    },
+                                    "icon": {
+                                        "$ref": "#/definitions/iconClass",
+                                        "description": "Icon of the transition button."
+                                    },
+                                    "value": {
+                                        "type": "string",
+                                        "description": "Target status value to transition to."
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "description": "Optional button color. Example: bg-color-green"
+                                    },
+                                    "menuOnContextRecord": {
+                                        "$ref": "#/definitions/menu",
+                                        "description": "Action menu executed on the direct parent record (e.g. the work order the inspection was started from) after the transition was saved successfully. Only executed if the wizard was opened with a parent record path. A failing menu shows an error but does not block the transition."
+                                    }
+                                },
+                                "required": ["value"]
+                            },
+                            "default": []
+                        }
+                    }
+                }
+            ]
+        },
+        "wizard": {
+            "title": "Wizard",
+            "type": "object",
+            "description": "Configures the wizard (guided, page-wise input, e.g. for inspections). 'main' is configured at the root node. 'page', 'section', 'value', 'precondition', 'error', 'warning' and 'completeAction' are configured at child nodes of the root node.",
+            "properties": {
+                "main": {
+                    "type": "object",
+                    "description": "Main information of the wizard. Configured at the root node.",
+                    "properties": {
+                        "allPagesAllowed": {
+                            "type": "boolean",
+                            "description": "Allows to go to another page before finishing the current page. Normally it goes straight from the first page to the last page."
+                        },
+                        "complete": {
+                            "type": "object",
+                            "description": "Defines the behavior when saving and on the summary.",
+                            "properties": {
+                                "save": {
+                                    "type": "object",
+                                    "description": "What happens if the inspection is saved, e.g. changing the status to 'COMPLETE'. Key is the name of the attribute, value the value to be set when saving.",
+                                    "additionalProperties": {
+                                        "type": "string"
+                                    },
+                                    "default": {}
+                                },
+                                "summary": {
+                                    "type": "object",
+                                    "description": "UI of the summary at the end.",
+                                    "properties": {
+                                        "compact": {
+                                            "type": "boolean",
+                                            "description": "If true, the summary only displays the amount of answered, open and failed questions."
+                                        },
+                                        "signature": {
+                                            "type": "object",
+                                            "description": "Shows a signature field in the summary.",
+                                            "properties": {
+                                                "documents": {
+                                                    "type": "string",
+                                                    "description": "Name of the documents entry the signature is stored in."
+                                                }
+                                            }
+                                        },
+                                        "print": {
+                                            "type": "boolean",
+                                            "description": "Shows a print button in the summary."
+                                        },
+                                        "incorrectLabelColor": {
+                                            "type": "string",
+                                            "description": "Color of the incorrect label. Example: color-red"
+                                        },
+                                        "openLabelColor": {
+                                            "type": "string",
+                                            "description": "Color of the open label. Example: color-yellow"
+                                        },
+                                        "toleratedLabelColor": {
+                                            "type": "string",
+                                            "description": "Color of the tolerated label (warnings). Example: color-green"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Shows an attribute as title for the wizard. To change it, change the attribute value."
+                        },
+                        "tooltip": {
+                            "$ref": "#/definitions/wizardTooltip"
+                        },
+                        "autoRefresh": {
+                            "type": "object",
+                            "description": "Refreshes a tree automatically.",
+                            "properties": {
+                                "fetchTree": {
+                                    "type": "string",
+                                    "description": "Tree to refresh."
+                                },
+                                "dateFilterAttribute": {
+                                    "type": "string",
+                                    "description": "Attribute used to filter for new records by date."
+                                },
+                                "interval": {
+                                    "type": "number",
+                                    "description": "Refresh interval."
+                                },
+                                "filter": {
+                                    "type": "array",
+                                    "description": "Filters of the refresh.",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "attribute": {
+                                                "type": "string"
+                                            },
+                                            "value": {
+                                                "type": [
+                                                    "string",
+                                                    "number",
+                                                    "boolean"
+                                                ]
+                                            },
+                                            "operator": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    },
+                                    "default": []
+                                },
+                                "userAttribute": {
+                                    "type": "string",
+                                    "description": "Attribute which is filtered for the current user."
+                                },
+                                "youngerThanMinutes": {
+                                    "type": "number",
+                                    "description": "Only records younger than the given minutes are loaded."
+                                }
+                            }
+                        },
+                        "status": {
+                            "type": "object",
+                            "description": "Status handling of the wizard record.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Name of the attribute which handles the status of the inspection."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Mapping of the different status values. Each key maps either directly to the attribute value(s) (simple format) or to a configuration object (extended format with additional behavior per status).",
+                                    "properties": {
+                                        "pending": {
+                                            "$ref": "#/definitions/wizardStatusMapping"
+                                        },
+                                        "inProgress": {
+                                            "$ref": "#/definitions/wizardStatusMapping"
+                                        },
+                                        "review": {
+                                            "$ref": "#/definitions/wizardStatusMapping"
+                                        },
+                                        "completed": {
+                                            "$ref": "#/definitions/wizardStatusMapping"
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                "historyMenu": {
+                                    "$ref": "#/definitions/menu",
+                                    "description": "An action menu to show the inspection history (optional)."
+                                }
+                            }
+                        }
+                    }
+                },
+                "page": {
+                    "type": "object",
+                    "description": "Information about the page. Configured at a child node of the root node.",
+                    "properties": {
+                        "title": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Shows the title of the page. To change it, change the attribute value."
+                        },
+                        "description": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Shows a description of the page."
+                        },
+                        "number": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Defines the number of the page."
+                        },
+                        "ready": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Attribute which stores whether the page is ready (completed)."
+                        },
+                        "tooltip": {
+                            "$ref": "#/definitions/wizardTooltip"
+                        },
+                        "precondition": {
+                            "$ref": "#/definitions/wizardPrecondition"
+                        }
+                    }
+                },
+                "section": {
+                    "type": "object",
+                    "description": "Information about the section. Configured at a child node of the root node.",
+                    "properties": {
+                        "label": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Shows the label of the section. To change it, change the attribute value."
+                        },
+                        "tooltip": {
+                            "$ref": "#/definitions/wizardTooltip"
+                        },
+                        "warnIcon": {
+                            "$ref": "#/definitions/wizardWarnIcon"
+                        },
+                        "number": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Defines the number of the section. With hidden: true the number is not shown."
+                        },
+                        "image": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "No Maximo standard. Can handle a rich text image (base64 formatted). Displayed between label and the values of the section."
+                        },
+                        "precondition": {
+                            "$ref": "#/definitions/wizardPrecondition"
+                        }
+                    }
+                },
+                "value": {
+                    "type": "object",
+                    "description": "Information about a value (input). Configured at a child node of the root node.",
+                    "properties": {
+                        "attributeIdent": {
+                            "type": "object",
+                            "description": "Needs to be set to identify the value.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute holding the ident."
+                                },
+                                "value": {
+                                    "type": "string",
+                                    "description": "Ident as text with variables, e.g. ${ATTRIBUTE}. Used instead of attribute."
+                                }
+                            }
+                        },
+                        "pageMatch": {
+                            "type": "object",
+                            "description": "Matches the values and the pages. Either a flat key/value pair (page attribute: value with variables, e.g. { \"GROUPID\": \"${INSPQUESTION/GROUPID}\" }) or the mapping form with optional grouping and title.",
+                            "properties": {
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key/value pair matching the page attribute to the value. Example: { \"GROUPID\": \"${GROUPID}\" }"
+                                },
+                                "grouping": {
+                                    "type": "object",
+                                    "description": "Groups the values within a page.",
+                                    "properties": {
+                                        "attribute": {
+                                            "type": "string",
+                                            "description": "Attribute of the value record to group by."
+                                        },
+                                        "value": {
+                                            "type": "string",
+                                            "description": "Group as text with variables. Used instead of attribute."
+                                        }
+                                    }
+                                },
+                                "title": {
+                                    "type": "object",
+                                    "description": "Title of the page.",
+                                    "properties": {
+                                        "value": {
+                                            "type": "string",
+                                            "description": "Title as text with variables."
+                                        }
+                                    }
+                                },
+                                "source": {
+                                    "type": "string",
+                                    "description": "Which record the match variables (e.g. ${GROUPID}) are resolved against. Use \"section\"/\"field\" to avoid an unnecessary join on the value node if the attribute is already present on the sectionMatch/fieldMatch record. Always a sibling of \"mapping\", not nested inside it.",
+                                    "enum": ["value", "section", "field"],
+                                    "default": "value"
+                                }
+                            },
+                            "default": {
+                                "GROUPID": ""
+                            }
+                        },
+                        "sectionMatch": {
+                            "type": "object",
+                            "description": "Matches the values and the sections. Example: { \"INSPQUESTIONNUM\": \"${INSPQUESTIONNUM}\" }",
+                            "default": {
+                                "INSPQUESTIONNUM": ""
+                            }
+                        },
+                        "fieldMatch": {
+                            "type": "object",
+                            "description": "Matches the value records to a sibling \"field\" node (e.g. INSPFIELD), to reuse its type/label/required/etc. configuration for multiple values. Example: { \"INSPFIELDNUM\": \"${INSPFIELDNUM}\", \"REVISION\": \"${REVISION}\" }",
+                            "default": {
+                                "INSPFIELDNUM": ""
+                            }
+                        },
+                        "fieldOverride": {
+                            "type": "object",
+                            "description": "Overrides single properties of the matched field's configuration (e.g. \"type\") with configuration that references attributes/children of the value record instead of the field record."
+                        },
+                        "sortBy": {
+                            "$ref": "#/definitions/wizardSortBy",
+                            "description": "Defines the order of the values within a page. Unlike the node-level sortBy, this is evaluated client-side and can also read attributes from the matched section/field record via \"source\". If not configured, the value node's general sortBy is used as a fallback."
+                        },
+                        "value": {
+                            "type": "object",
+                            "description": "Defines which attribute is interpreted as which value type.",
+                            "properties": {
+                                "attributes": {
+                                    "type": "object",
+                                    "description": "Insight can handle String, Decimal, Date and Boolean. The value is the attribute holding the response.",
+                                    "properties": {
+                                        "String": {
+                                            "type": "string"
+                                        },
+                                        "Decimal": {
+                                            "type": "string"
+                                        },
+                                        "Date": {
+                                            "type": "string"
+                                        },
+                                        "Boolean": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "typeValue": {
+                                    "type": "object",
+                                    "description": "For special attributes like time and date. The key is the field type, the value the attribute or an object with date and time attributes.",
+                                    "additionalProperties": {
+                                        "oneOf": [
+                                            {
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "date": {
+                                                        "type": "string"
+                                                    },
+                                                    "time": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "type": {
+                            "type": "object",
+                            "description": "Type of the value. The assignment in the mapping refers to the different values of the referenced attribute.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: Insight type (String, Decimal, Date, Boolean, FileUpload, Signature). Value: value(s) of the referenced attribute.",
+                                    "additionalProperties": {
+                                        "type": ["string", "array"],
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript for special cases."
+                                }
+                            }
+                        },
+                        "widget": {
+                            "type": "object",
+                            "description": "Widget of the value (see layout > widgets). The assignment in the mapping refers to the different values of the referenced attribute.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: widget. Value: value(s) of the referenced attribute.",
+                                    "additionalProperties": {
+                                        "type": ["string", "array"],
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript for special cases."
+                                }
+                            }
+                        },
+                        "required": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Defines if a value is required."
+                        },
+                        "readonly": {
+                            "type": "object",
+                            "description": "Makes the value readonly depending on a JavaScript condition. Example: return record.properties.formulaAttribute ? true : false;",
+                            "properties": {
+                                "js": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "withoutValue": {
+                            "type": "object",
+                            "description": "JavaScript condition. If true, the value is displayed without an input (e.g. only a text). Also makes the value readonly.",
+                            "properties": {
+                                "js": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "label": {
+                            "type": "object",
+                            "description": "Label of the value.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "additional": {
+                                    "type": "array",
+                                    "description": "Additional information such as meter name, meter type or meter description.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript to modify the label. The label is injected as parameter."
+                                }
+                            }
+                        },
+                        "suffix": {
+                            "type": "object",
+                            "description": "Suffix shown behind the value, e.g. the unit.",
+                            "properties": {
+                                "attributes": {
+                                    "type": "array",
+                                    "description": "Attributes holding the suffix. The first attribute with a value is used.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "tooltip": {
+                            "$ref": "#/definitions/wizardTooltip"
+                        },
+                        "labelBeside": {
+                            "type": "object",
+                            "description": "If true, the label is displayed inline next to the input.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "If a string matches the value of the attribute, the label is switched automatically.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "labelWidth": {
+                                    "type": "string",
+                                    "description": "Width of the label, reduces the input. By default the label is 30%. Example: 70%"
+                                }
+                            }
+                        },
+                        "labelWithoutOpacity": {
+                            "type": "object",
+                            "description": "If true, the label is displayed in the text color without opacity.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "If a string matches the value of the attribute, the label is switched automatically.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "warnIcon": {
+                            "$ref": "#/definitions/wizardWarnIcon"
+                        },
+                        "multiValue": {
+                            "type": "object",
+                            "description": "Enables/disables the multiselection of values.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "Enables the multiselection if a string matches the value of the attribute.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "actionIcon": {
+                            "type": "object",
+                            "description": "Shows an icon next to the label. It triggers a menu action if clicked.",
+                            "properties": {
+                                "icon": {
+                                    "$ref": "#/definitions/iconClass"
+                                },
+                                "menus": {
+                                    "type": "array",
+                                    "description": "Menus to be executed.",
+                                    "items": {
+                                        "$ref": "#/definitions/menu"
+                                    },
+                                    "default": []
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "Makes it possible to switch between two or more menus, e.g. executeMenu(0);"
+                                },
+                                "visible": {
+                                    "type": "object",
+                                    "description": "Like menu visible.",
+                                    "properties": {
+                                        "js": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "options": {
+                            "type": "object",
+                            "description": "Options of the values (e.g. for single or multiple selection).",
+                            "properties": {
+                                "hint": {
+                                    "type": "string",
+                                    "description": "Source of the options: \"<child node name>;<attribute name>\". Used together with enabledType."
+                                },
+                                "enabledType": {
+                                    "type": "string",
+                                    "description": "Field type for which hint is used."
+                                },
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute whose value selects the mapping entry. By default the field type of the value is used."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: field type (or value of the attribute). Value: where the options come from and how they are displayed.",
+                                    "additionalProperties": {
+                                        "type": "object",
+                                        "properties": {
+                                            "hint": {
+                                                "type": "string",
+                                                "description": "Source of the options: \"<child node name>;<attribute name>\". Variables like ${MAXDOMAIN/DOMAINTYPE} are replaced. Example: INSPFIELDOPTION;DESCRIPTION"
+                                            },
+                                            "info": {
+                                                "type": "string",
+                                                "description": "Attribute of the option record with additional information."
+                                            },
+                                            "color": {
+                                                "type": "string",
+                                                "description": "Attribute of the option record with the color of the option."
+                                            },
+                                            "sort": {
+                                                "type": "object",
+                                                "description": "Sorting of the options.",
+                                                "properties": {
+                                                    "by": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "label",
+                                                            "value",
+                                                            "id"
+                                                        ],
+                                                        "description": "Sort by label, value or id of the option."
+                                                    },
+                                                    "parseInt": {
+                                                        "type": "boolean",
+                                                        "description": "Interprets the sort key as integer."
+                                                    },
+                                                    "desc": {
+                                                        "type": "boolean",
+                                                        "description": "Sorts descending."
+                                                    }
+                                                }
+                                            },
+                                            "hideSignalColor": {
+                                                "type": "boolean",
+                                                "description": "Hides the signal color of the options."
+                                            },
+                                            "override": {
+                                                "type": "object",
+                                                "description": "Overrides the settings for single options. The key is the option value.",
+                                                "additionalProperties": {
+                                                    "type": "object"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "selectFromTree": {
+                            "$ref": "#/definitions/selectFromTreeConfig",
+                            "description": "Selection of the value from another tree. Like selectFromTree of an attribute, additionally with enabledAttribute (attribute of the value record, which activates the selection if it is set) and enabledType (field type, for which the selection is activated)."
+                        },
+                        "barcode": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Attribute which defines the barcode configuration."
+                        },
+                        "image": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "No Maximo standard. Can handle a rich text image (base64 formatted). Displayed between label and the values of the section."
+                        },
+                        "formula": {
+                            "type": "object",
+                            "description": "Mathematical formula. The resulting value is written to the attribute value. Operators: + - * /, functions: SUM(), MIN(), MAX(), AVG(). Date and time values can only be subtracted.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute from which the formula is retrieved. Example: REF1SE + MIN(1, 5)"
+                                },
+                                "ident": {
+                                    "type": "string",
+                                    "description": "How to reference other fields of the same wizard. Must not contain special characters, a reference cannot start with a number. Example: REF${sequence}${fieldType}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "field": {
+                    "type": "object",
+                    "description": "Information about a field (e.g. an INSPFIELD) matched via fieldMatch on the value node. Same structure as \"value\" (minus pageMatch/sectionMatch/fieldMatch/fieldOverride/sortBy, which only apply to the value node itself).",
+                    "properties": {
+                        "attributeIdent": {
+                            "type": "object",
+                            "description": "Needs to be set to identify the value.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute holding the ident."
+                                },
+                                "value": {
+                                    "type": "string",
+                                    "description": "Ident as text with variables, e.g. ${ATTRIBUTE}. Used instead of attribute."
+                                }
+                            }
+                        },
+                        "value": {
+                            "type": "object",
+                            "description": "Defines which attribute is interpreted as which value type.",
+                            "properties": {
+                                "attributes": {
+                                    "type": "object",
+                                    "description": "Insight can handle String, Decimal, Date and Boolean. The value is the attribute holding the response.",
+                                    "properties": {
+                                        "String": {
+                                            "type": "string"
+                                        },
+                                        "Decimal": {
+                                            "type": "string"
+                                        },
+                                        "Date": {
+                                            "type": "string"
+                                        },
+                                        "Boolean": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "typeValue": {
+                                    "type": "object",
+                                    "description": "For special attributes like time and date. The key is the field type, the value the attribute or an object with date and time attributes.",
+                                    "additionalProperties": {
+                                        "oneOf": [
+                                            {
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "date": {
+                                                        "type": "string"
+                                                    },
+                                                    "time": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "type": {
+                            "type": "object",
+                            "description": "Type of the value. The assignment in the mapping refers to the different values of the referenced attribute.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: Insight type (String, Decimal, Date, Boolean, FileUpload, Signature). Value: value(s) of the referenced attribute.",
+                                    "additionalProperties": {
+                                        "type": ["string", "array"],
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript for special cases."
+                                }
+                            }
+                        },
+                        "widget": {
+                            "type": "object",
+                            "description": "Widget of the value (see layout > widgets). The assignment in the mapping refers to the different values of the referenced attribute.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: widget. Value: value(s) of the referenced attribute.",
+                                    "additionalProperties": {
+                                        "type": ["string", "array"],
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript for special cases."
+                                }
+                            }
+                        },
+                        "required": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Defines if a value is required."
+                        },
+                        "readonly": {
+                            "type": "object",
+                            "description": "Makes the value readonly depending on a JavaScript condition. Example: return record.properties.formulaAttribute ? true : false;",
+                            "properties": {
+                                "js": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "withoutValue": {
+                            "type": "object",
+                            "description": "JavaScript condition. If true, the value is displayed without an input (e.g. only a text). Also makes the value readonly.",
+                            "properties": {
+                                "js": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "label": {
+                            "type": "object",
+                            "description": "Label of the value.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "additional": {
+                                    "type": "array",
+                                    "description": "Additional information such as meter name, meter type or meter description.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "JavaScript to modify the label. The label is injected as parameter."
+                                }
+                            }
+                        },
+                        "suffix": {
+                            "type": "object",
+                            "description": "Suffix shown behind the value, e.g. the unit.",
+                            "properties": {
+                                "attributes": {
+                                    "type": "array",
+                                    "description": "Attributes holding the suffix. The first attribute with a value is used.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "tooltip": {
+                            "$ref": "#/definitions/wizardTooltip"
+                        },
+                        "labelBeside": {
+                            "type": "object",
+                            "description": "If true, the label is displayed inline next to the input.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "If a string matches the value of the attribute, the label is switched automatically.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "labelWidth": {
+                                    "type": "string",
+                                    "description": "Width of the label, reduces the input. By default the label is 30%. Example: 70%"
+                                }
+                            }
+                        },
+                        "labelWithoutOpacity": {
+                            "type": "object",
+                            "description": "If true, the label is displayed in the text color without opacity.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "If a string matches the value of the attribute, the label is switched automatically.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "warnIcon": {
+                            "$ref": "#/definitions/wizardWarnIcon"
+                        },
+                        "multiValue": {
+                            "type": "object",
+                            "description": "Enables/disables the multiselection of values.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute reference."
+                                },
+                                "enabled": {
+                                    "type": ["string", "array"],
+                                    "description": "Enables the multiselection if a string matches the value of the attribute.",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "actionIcon": {
+                            "type": "object",
+                            "description": "Shows an icon next to the label. It triggers a menu action if clicked.",
+                            "properties": {
+                                "icon": {
+                                    "$ref": "#/definitions/iconClass"
+                                },
+                                "menus": {
+                                    "type": "array",
+                                    "description": "Menus to be executed.",
+                                    "items": {
+                                        "$ref": "#/definitions/menu"
+                                    },
+                                    "default": []
+                                },
+                                "js": {
+                                    "type": "string",
+                                    "description": "Makes it possible to switch between two or more menus, e.g. executeMenu(0);"
+                                },
+                                "visible": {
+                                    "type": "object",
+                                    "description": "Like menu visible.",
+                                    "properties": {
+                                        "js": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "options": {
+                            "type": "object",
+                            "description": "Options of the values (e.g. for single or multiple selection).",
+                            "properties": {
+                                "hint": {
+                                    "type": "string",
+                                    "description": "Source of the options: \"<child node name>;<attribute name>\". Used together with enabledType."
+                                },
+                                "enabledType": {
+                                    "type": "string",
+                                    "description": "Field type for which hint is used."
+                                },
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute whose value selects the mapping entry. By default the field type of the value is used."
+                                },
+                                "mapping": {
+                                    "type": "object",
+                                    "description": "Key: field type (or value of the attribute). Value: where the options come from and how they are displayed.",
+                                    "additionalProperties": {
+                                        "type": "object",
+                                        "properties": {
+                                            "hint": {
+                                                "type": "string",
+                                                "description": "Source of the options: \"<child node name>;<attribute name>\". Variables like ${MAXDOMAIN/DOMAINTYPE} are replaced. Example: INSPFIELDOPTION;DESCRIPTION"
+                                            },
+                                            "info": {
+                                                "type": "string",
+                                                "description": "Attribute of the option record with additional information."
+                                            },
+                                            "color": {
+                                                "type": "string",
+                                                "description": "Attribute of the option record with the color of the option."
+                                            },
+                                            "sort": {
+                                                "type": "object",
+                                                "description": "Sorting of the options.",
+                                                "properties": {
+                                                    "by": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "label",
+                                                            "value",
+                                                            "id"
+                                                        ],
+                                                        "description": "Sort by label, value or id of the option."
+                                                    },
+                                                    "parseInt": {
+                                                        "type": "boolean",
+                                                        "description": "Interprets the sort key as integer."
+                                                    },
+                                                    "desc": {
+                                                        "type": "boolean",
+                                                        "description": "Sorts descending."
+                                                    }
+                                                }
+                                            },
+                                            "hideSignalColor": {
+                                                "type": "boolean",
+                                                "description": "Hides the signal color of the options."
+                                            },
+                                            "override": {
+                                                "type": "object",
+                                                "description": "Overrides the settings for single options. The key is the option value.",
+                                                "additionalProperties": {
+                                                    "type": "object"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "selectFromTree": {
+                            "$ref": "#/definitions/selectFromTreeConfig",
+                            "description": "Selection of the value from another tree. Like selectFromTree of an attribute, additionally with enabledAttribute (attribute of the value record, which activates the selection if it is set) and enabledType (field type, for which the selection is activated)."
+                        },
+                        "barcode": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "Attribute which defines the barcode configuration."
+                        },
+                        "image": {
+                            "$ref": "#/definitions/wizardAttributeRef",
+                            "description": "No Maximo standard. Can handle a rich text image (base64 formatted). Displayed between label and the values of the section."
+                        },
+                        "formula": {
+                            "type": "object",
+                            "description": "Mathematical formula. The resulting value is written to the attribute value. Operators: + - * /, functions: SUM(), MIN(), MAX(), AVG(). Date and time values can only be subtracted.",
+                            "properties": {
+                                "attribute": {
+                                    "type": "string",
+                                    "description": "Attribute from which the formula is retrieved. Example: REF1SE + MIN(1, 5)"
+                                },
+                                "ident": {
+                                    "type": "string",
+                                    "description": "How to reference other fields of the same wizard. Must not contain special characters, a reference cannot start with a number. Example: REF${sequence}${fieldType}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "precondition": {
+                    "$ref": "#/definitions/wizardPrecondition"
+                },
+                "error": {
+                    "type": "array",
+                    "description": "Error conditions. A value is invalid as long as it does not pass the condition, which blocks saving the current record.",
+                    "items": {
+                        "$ref": "#/definitions/wizardCondition"
+                    },
+                    "default": []
+                },
+                "warning": {
+                    "type": "array",
+                    "description": "Warning conditions. Like error conditions, but do not block saving.",
+                    "items": {
+                        "$ref": "#/definitions/wizardCondition"
+                    },
+                    "default": []
+                },
+                "completeAction": {
+                    "$ref": "#/definitions/wizardCompleteAction"
+                }
+            },
+            "additionalProperties": false
         }
     }
 }

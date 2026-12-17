@@ -595,6 +595,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#remove-the-legacy-monitoring-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the legacy monitoring deployment
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5830,6 +5841,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../5_configuration/menuAndAction/menu/barcode-dialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  barcodeDialog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../5_configuration/menuAndAction/menu/barcode-filter/" class="md-nav__link">
         
   
@@ -10249,6 +10287,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#remove-the-legacy-monitoring-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remove the legacy monitoring deployment
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10270,6 +10319,15 @@
 images:</p>
 <ul>
 <li>Update custom WildFly-based images to use WildFly <code>42.0.0.Final-jdk25</code>.</li>
+</ul>
+<h2 id="remove-the-legacy-monitoring-deployment">Remove the legacy monitoring deployment<a class="headerlink" href="#remove-the-legacy-monitoring-deployment" title="Permanent link">&para;</a></h2>
+<ul>
+<li>For manually managed WildFly installations, undeploy <code>insight-monitoring.war</code>.</li>
+<li>Remove the <code>monitoring.administration.delete-monitoringdata-*</code> and
+  <code>monitoring.administration.delete-logstashindices-*</code> settings from
+  <code>insight.properties</code> if present.</li>
+<li>If you relied on the scheduled Elasticsearch cleanup, configure a retention
+  policy for the affected indices.</li>
 </ul>
 
 

@@ -5894,6 +5894,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../5_configuration/menuAndAction/menu/barcode-dialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  barcodeDialog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../5_configuration/menuAndAction/menu/barcode-filter/" class="md-nav__link">
         
   
@@ -10404,7 +10431,8 @@
 <li>DB-driver</li>
 <li>Revers Proxy</li>
 </ul>
-<p>Please make sure that these components in the correct versions are downloaded and installed on server-side.</p>
+<p>Please make sure that these components in the correct versions are downloaded and installed on
+server-side.</p>
 <p>insight-middleware-config.zip contains configfiles for these components.</p>
 <h2 id="jdk">JDK<a class="headerlink" href="#jdk" title="Permanent link">&para;</a></h2>
 <table>
@@ -10431,7 +10459,8 @@
 </table>
 <h2 id="jee-server">JEE-Server<a class="headerlink" href="#jee-server" title="Permanent link">&para;</a></h2>
 <p>Wildfly is recommended for manual installations on Windows-Server.
-Please choose a Wildfly-Version which is a compatible implementation of Jakarta EE 10 specification (i.e Wildfly 40.0.0.Final).</p>
+Please choose a Wildfly-Version which is a compatible implementation of Jakarta EE 10 specification
+(i.e Wildfly 40.0.0.Final).</p>
 <table>
 <thead>
 <tr>
@@ -10457,9 +10486,13 @@ Please choose a Wildfly-Version which is a compatible implementation of Jakarta 
 <h2 id="elk-stack">ELK-Stack<a class="headerlink" href="#elk-stack" title="Permanent link">&para;</a></h2>
 <p>Insight version 36.x and higher supports ELK 9.x.
 Please download and install any 9.x version with licence that suites your needs.</p>
-<p>Until version 7.10.2 ELK-Stack is available with <a href="https://github.com/elastic/elasticsearch/blob/v7.10.2/LICENSE.txt"><strong>Apache Licence v2.0</strong></a>
-From version 7.11.0 on ELK-Stack is available with <a href="https://www.elastic.co/de/licensing/elastic-license"><strong>Elastic-Licence</strong></a></p>
-<p>Please see also <a href="https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476"><strong>Elastic Log4j Vulnerablility</strong></a> for an apropriate ELK-version which should at least 7.16.3</p>
+<p>Until version 7.10.2 ELK-Stack is available with <a href="https://github.com/elastic/elasticsearch/blob/v7.10.2/LICENSE.txt"><strong>Apache Licence
+v2.0</strong></a>
+From version 7.11.0 on ELK-Stack is available with <a href="https://www.elastic.co/de/licensing/elastic-license">
+<strong>Elastic-Licence</strong></a></p>
+<p>Please see also <a href="https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476"><strong>Elastic Log4j
+Vulnerablility</strong></a>
+for an apropriate ELK-version which should at least 7.16.3</p>
 <table>
 <thead>
 <tr>
@@ -10547,11 +10580,20 @@ From version 7.11.0 on ELK-Stack is available with <a href="https://www.elastic.
 <td><a href="https://www.microsoft.com"><strong>https://www.microsoft.com</strong></a></td>
 <td>wildfly/modules/system/layers/base/com/microsoft/main</td>
 </tr>
+<tr>
+<td>PostgreSQL</td>
+<td>postgresql-42.7.15.jar</td>
+<td>42.7.15</td>
+<td><a href="https://jdbc.postgresql.org/download/">Official pgJDBC downloads</a></td>
+<td>wildfly/modules/system/layers/base/org/postgresql/main</td>
+</tr>
 </tbody>
 </table>
-<p>For Wildfly: Please copy DB-Driver to appropriate modules-folder and check/adjust modules.xml</p>
+<p>For a manual WildFly installation, download the driver JARs, copy them to their module directories
+and check <code>module.xml</code> before starting WildFly.</p>
 <h2 id="reverseproxy">ReverseProxy<a class="headerlink" href="#reverseproxy" title="Permanent link">&para;</a></h2>
-<p>In general the JEE-Server is only reachable through an ReverseProxy. In maximo environments this is IBM-HttpServer. In other environments usually a ReversProxy must be installed.</p>
+<p>In general the JEE-Server is only reachable through an ReverseProxy. In maximo environments this is
+IBM-HttpServer. In other environments usually a ReversProxy must be installed.</p>
 <table>
 <thead>
 <tr>
@@ -10575,7 +10617,8 @@ From version 7.11.0 on ELK-Stack is available with <a href="https://www.elastic.
 </tbody>
 </table>
 <h2 id="servicemanager-for-windows">ServiceManager for Windows<a class="headerlink" href="#servicemanager-for-windows" title="Permanent link">&para;</a></h2>
-<p>The installation of Kibana,Logstash and insight-status as a windows service requires the ServiceManager nssm.exe</p>
+<p>The installation of Kibana,Logstash and insight-status as a windows service requires the
+ServiceManager nssm.exe</p>
 <table>
 <thead>
 <tr>
