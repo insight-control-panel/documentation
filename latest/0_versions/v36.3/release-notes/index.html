@@ -10527,6 +10527,10 @@
 </ul>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Insight no longer ships <code>insight-monitoring.war</code>. The
+  <code>wildfly-insight</code>, <code>wildfly-open</code>, <code>wildfly-sap</code>, and <code>wildfly-svc-mw</code> images
+  no longer include it. Its audit and JVM diagnostics endpoints and its
+  scheduled Elasticsearch cleanup are removed. See the <a href="../update/">update steps</a>.</li>
 <li>For users of the Insight BIM Adapter, the recommended S3 storage has changed from MinIO to <a href="https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini">SeaweedFS</a>.</li>
 </ul>
 <h3 id="wildfly-42">WildFly 42<a class="headerlink" href="#wildfly-42" title="Permanent link">&para;</a></h3>

@@ -10397,7 +10397,8 @@
 <h1 id="release-notes-develop">Release Notes Develop<a class="headerlink" href="#release-notes-develop" title="Permanent link">&para;</a></h1>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The <a href="../../../5_configuration/menuAndAction/menu/barcode-dialog/">barcodeDialog menu action</a> displays barcodes and QR codes.</li>
+<li>The <a href="../../../5_configuration/menuAndAction/menu/barcode-dialog/">barcodeDialog menu action</a>
+  displays barcodes and QR codes.</li>
 <li>Tree visibility for V2 and V3 configurations and data requests now uses stored permissions.
   Unauthorized <code>/userdata</code> and <code>/data2</code> requests return HTTP 403.</li>
 <li>Calls to configured <code>insight/action/...</code> and <code>insight/eam/rpc/...</code> actions are
@@ -10459,6 +10460,11 @@
   Panel through the proxy is no longer supported. Remove the MAS Proxy deployment,
   service and ingress routes from your environment if present. See the
   <a href="../update/">update steps</a>.</li>
+<li>From now on <code>DEFAULT_BULK_SIZE</code> controls bulksize for download and indexer. Configuring the
+  bulksize for indexer changed from  <code>insight.indexer.bulksize</code> in insight.properties to
+  env-Variable <code>DEFAULT_BULK_SIZE</code>. Remove <code>insight.indexer.bulksize</code> from your insight.properties
+  if present and use the env-variable <code>DEFAULT_BULK_SIZE</code> instead. Default-value for
+  <code>DEFAULT_BULK_SIZE</code> is increased from 100 to 200 See the <a href="../update/">update steps</a>.</li>
 </ul>
 
 

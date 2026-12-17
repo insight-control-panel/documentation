@@ -10328,15 +10328,35 @@
 </li>
 <li>
 <p>The components ElasticSearch, Kibana and Wildfly use the dedicated JDK to run.
-    You should not delete the JDK directory even if there is a JDK installed in your system!</p>
+  You should not delete the JDK directory even if there is a JDK installed in your system!</p>
 </li>
 <li>
-<p>For windows only there must be a folder nssm which contains the nssm.exe (ServiceManager for Windows)</p>
+<p>For windows only there must be a folder nssm which contains the nssm.exe (ServiceManager for
+  Windows)</p>
 </li>
 </ul>
 <h1 id="configfiles">Configfiles<a class="headerlink" href="#configfiles" title="Permanent link">&para;</a></h1>
-<p>insight-middleware-config.zip relies on the folder-structure above and contains adjusted config-files for the server-components.
-Please unzip insight-middleware-config.zip into this folder-structure and make sure that the config-files are all in the right places.</p>
+<p>insight-middleware-config.zip relies on the folder-structure above and contains adjusted
+config-files for the server-components.
+Please unzip insight-middleware-config.zip into this folder-structure and make sure that the
+config-files are all in the right places.</p>
+<h2 id="postgresql-jdbc-on-windows">PostgreSQL JDBC on Windows<a class="headerlink" href="#postgresql-jdbc-on-windows" title="Permanent link">&para;</a></h2>
+<p>The extracted <code>insight-middleware-config.zip</code> provides <code>module.xml</code> under
+<code>wildfly\modules\system\layers\base\org\postgresql\main</code>.</p>
+<p>Before starting WildFly with PostgreSQL, copy <code>postgresql-&lt;version&gt;.jar</code> into that directory. The
+filename must match the resource entry in <code>module.xml</code>. Download the driver from
+the <a href="https://jdbc.postgresql.org/download/">official pgJDBC download page</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;driver</span><span class="w"> </span><span class="na">name=</span><span class="s">"postgresql"</span><span class="w"> </span><span class="na">module=</span><span class="s">"org.postgresql"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;driver-class&gt;</span>org.postgresql.Driver<span class="nt">&lt;/driver-class&gt;</span>
+<span class="nt">&lt;/driver&gt;</span>
+</code></pre></div>
+<p>For each datasource you want to connect to PostgreSQL, keep its JNDI name and update its connection
+URL and driver as shown below. Set the PostgreSQL credentials in the datasource's <code>&lt;security&gt;</code>
+element and restart WildFly.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;connection-url&gt;</span>jdbc:postgresql://postgres:5432/insightdb<span class="nt">&lt;/connection-url&gt;</span>
+<span class="nt">&lt;driver&gt;</span>postgresql<span class="nt">&lt;/driver&gt;</span>
+</code></pre></div>
+<p>MariaDB is the default in the templates.</p>
 
 
 

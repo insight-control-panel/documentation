@@ -2515,6 +2515,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Database (Defaults)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-jdbc-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PostgreSQL JDBC driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -10544,6 +10561,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Database (Defaults)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-jdbc-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PostgreSQL JDBC driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -10702,7 +10736,8 @@
 </ul>
 <h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
 <ul>
-<li>INSIGHT_CLIENT_JSON='{ "eamType": "maximo", "server": "/", "oidc": { "backend": true }, "fingerprint": true }'</li>
+<li>INSIGHT_CLIENT_JSON='{ "eamType": "maximo", "server": "/", "oidc": { "backend": true },
+  "fingerprint": true }'</li>
 </ul>
 <h2 id="database-defaults">Database (Defaults)<a class="headerlink" href="#database-defaults" title="Permanent link">&para;</a></h2>
 <ul>
@@ -10717,6 +10752,16 @@
 <li>INSIGHT_JDBC_URL_SCHEMADB=jdbc:mariadb://insight-db:3306/schemadb</li>
 <li>INSIGHT_JDBC_URL_TMPDB=jdbc:mariadb://insight-db:3306/tmpdb</li>
 </ul>
+<h3 id="postgresql-jdbc-driver">PostgreSQL JDBC driver<a class="headerlink" href="#postgresql-jdbc-driver" title="Permanent link">&para;</a></h3>
+<p>The WildFly base image includes pgJDBC. Set <code>INSIGHT_JDBC_DRIVER=postgresql</code> and provide a
+PostgreSQL URL for each enabled datasource in the container. This driver setting applies to all
+enabled datasources. Set <code>INSIGHT_JDBC_USER</code> and <code>INSIGHT_JDBC_PASS</code> for the PostgreSQL account.</p>
+<div class="highlight"><pre><span></span><code>INSIGHT_JDBC_DRIVER=postgresql
+INSIGHT_JDBC_URL_INSIGHTDB=jdbc:postgresql://postgres:5432/insightdb
+INSIGHT_JDBC_URL_SCHEMADB=jdbc:postgresql://postgres:5432/schemadb
+INSIGHT_JDBC_URL_TMPDB=jdbc:postgresql://postgres:5432/tmpdb
+</code></pre></div>
+<p>MariaDB is the default.</p>
 <h2 id="database-not-enabled-by-default">Database, not enabled by default<a class="headerlink" href="#database-not-enabled-by-default" title="Permanent link">&para;</a></h2>
 <h3 id="mapdb">MapDB<a class="headerlink" href="#mapdb" title="Permanent link">&para;</a></h3>
 <ul>
@@ -10728,6 +10773,10 @@
 <li>INSIGHT_ENABLE_RELDB=true</li>
 <li>INSIGHT_JDBC_URL_RELDB=jdbc:mariadb://insight-db:3306/reldb</li>
 </ul>
+<p>For PostgreSQL, set <code>INSIGHT_JDBC_DRIVER=postgresql</code> and use a URL such as
+<code>jdbc:postgresql://postgres:5432/reldb</code> for <code>INSIGHT_JDBC_URL_RELDB</code>. Provision the RelDB metadata
+schema in the target database. Rebuild the relational search index from the EAM data when switching
+to a fresh database.</p>
 <h3 id="database-advanced-settings">Database, advanced settings:<a class="headerlink" href="#database-advanced-settings" title="Permanent link">&para;</a></h3>
 <ul>
 <li>INSIGHT_JDBC_VALIDATION_QUERY="SELECT 1"</li>
@@ -10740,7 +10789,8 @@
 <p>INSIGHT_STORE_TOKEN</p>
 <ul>
 <li>random 16+ character secret string</li>
-<li>token to authorize upload via <a href="../../../5_configuration/configuration_setup/configuration_setup/">Insight-CLI</a></li>
+<li>token to authorize upload
+  via <a href="../../../5_configuration/configuration_setup/configuration_setup/">Insight-CLI</a></li>
 </ul>
 </li>
 <li>
