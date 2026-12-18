@@ -10455,6 +10455,9 @@
 <h1 id="release-notes-v363">Release Notes v36.3<a class="headerlink" href="#release-notes-v363" title="Permanent link">&para;</a></h1>
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Insight now supports PostgreSQL for its databases.
+  See <a href="../../../2_installation/container/configuration/#postgresql-jdbc-driver">Container Configuration</a>
+  and <a href="../../../2_installation/insightMiddleware/prep/#postgresql-jdbc-on-windows">WildFly Setup on Windows</a>.</li>
 <li>The detail view can now be split across several tabs via
   <a href="../../../5_configuration/tabView/tab-view/"><code>tabView</code></a>. Content (sections,
   child buckets/tables/charts, documents, map) is automatically distributed to
@@ -10480,7 +10483,8 @@
   or initially if <code>searchString</code> or a filter with <code>showInSearch: true</code> is configured.
   For backend searches, clearing all search criteria clears the results without
   starting another search based only on background filters.</li>
-<li>During schema upload, tree-based role configurations are transformed into permissions (for authz.origin=roles).</li>
+<li>During schema upload, tree-based role configurations are transformed into permissions (for
+  authz.origin=roles).</li>
 <li>Backend searches using the <code>childNode/ATTRIBUTE</code> format can now also
   reference a child node in a 1:N relation, not just an inline (1:1)
   relation. The search runs over the child records, but only the parent
@@ -10501,7 +10505,8 @@
 <h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
-<p>In the <a href="../../../2_installation/client/native-apps/">Next Gen apps</a> 36.3+ for iOS and Android, the OIDC
+<p>In the <a href="../../../2_installation/client/native-apps/">Next Gen apps</a> 36.3+ for iOS and Android, the
+  OIDC
   login now always starts a new session for every login (as if <code>clearCache</code> were <code>true</code>), so the
   previous IDP session is no longer reused, unless <code>clearCache</code> is explicitly set to <code>false</code> (see
   <a href="../../../2_installation/OpenID-Connect/overview/">OIDC Overview</a>). This reliably supports the
@@ -10509,11 +10514,12 @@
 </li>
 <li>
 <p>An attribute that has no validator of its own, but was marked invalid by
-  another attribute's <code>validation.js</code> (cross-attribute validation), now also blocks saving. Previously such an attribute could be saved despite still being shown as invalid.</p>
+  another attribute's <code>validation.js</code> (cross-attribute validation), now also blocks saving.
+  Previously such an attribute could be saved despite still being shown as invalid.</p>
 </li>
 <li>
-<p>Loading the side-menu tree now fetches its records without their children
-  (<code>bulk-nochild</code>) instead of with children (<code>bulk</code>). This restores the
+<p>Loading the side-menu tree now fetches its records without their children (<code>bulk-nochild</code>) instead
+  of with children (<code>bulk</code>). This restores the
   behavior of the previous client and significantly speeds up the initial tree
   loading and group expansion for large data sets, especially with small group
   sizes. The children of a node are still loaded on demand when the node is
@@ -10531,7 +10537,8 @@
   <code>wildfly-insight</code>, <code>wildfly-open</code>, <code>wildfly-sap</code>, and <code>wildfly-svc-mw</code> images
   no longer include it. Its audit and JVM diagnostics endpoints and its
   scheduled Elasticsearch cleanup are removed. See the <a href="../update/">update steps</a>.</li>
-<li>For users of the Insight BIM Adapter, the recommended S3 storage has changed from MinIO to <a href="https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini">SeaweedFS</a>.</li>
+<li>For users of the Insight BIM Adapter, the recommended S3 storage has changed from MinIO
+  to <a href="https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini">SeaweedFS</a>.</li>
 </ul>
 <h3 id="wildfly-42">WildFly 42<a class="headerlink" href="#wildfly-42" title="Permanent link">&para;</a></h3>
 <ul>
