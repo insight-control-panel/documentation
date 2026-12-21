@@ -10414,6 +10414,11 @@
 </ul>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h2>
 <ul>
+<li>The minimum supported iOS version of the Insight Mobile app is raised to 17.0 (Capacitor and
+  Cordova). The mobile UI is based on Angular 22, which requires Safari 17.0 or newer. Because
+  the app loads newer mobile UI versions from the server depending on the app version, devices
+  with iOS older than 17.0 can no longer use the updated mobile UI. See the
+  <a href="../../../2_installation/requirements/environment/">environment requirements</a>.</li>
 <li>Action permissions require a new <code>ActionGrant</code> database table and a fresh
   configuration upload. Remove <code>gateway.forward.insight.eam.rpc</code> from existing
   properties if present. See the <a href="../update/">update steps</a>.</li>
@@ -10461,7 +10466,7 @@
   service and ingress routes from your environment if present. See the
   <a href="../update/">update steps</a>.</li>
 <li>From now on <code>DEFAULT_BULK_SIZE</code> controls bulksize for download and indexer. Configuring the
-  bulksize for indexer changed from  <code>insight.indexer.bulksize</code> in insight.properties to
+  bulksize for indexer changed from <code>insight.indexer.bulksize</code> in insight.properties to
   env-Variable <code>DEFAULT_BULK_SIZE</code>. Remove <code>insight.indexer.bulksize</code> from your insight.properties
   if present and use the env-variable <code>DEFAULT_BULK_SIZE</code> instead. Default-value for
   <code>DEFAULT_BULK_SIZE</code> is increased from 100 to 200 See the <a href="../update/">update steps</a>.</li>
