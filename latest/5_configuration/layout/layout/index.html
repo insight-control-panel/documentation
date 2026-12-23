@@ -5670,6 +5670,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#context-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Context filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#detail-view" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -11128,6 +11139,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#context-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Context filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#detail-view" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -12103,6 +12125,52 @@
 </tr>
 </tbody>
 </table>
+<h3 id="context-filter">Context filter<a class="headerlink" href="#context-filter" title="Permanent link">&para;</a></h3>
+<p>A tree can show its list in the context of another record, e.g. all workorders of an asset. The list is filtered by values of the context record.</p>
+<ol>
+<li>Configure <code>query.contextFilter</code> at the root node of the tree that shows the list.</li>
+<li>Open the tree from a menu with <a href="../../menuAndAction/menu/goto/#list-in-the-context-of-a-record">goto</a> and pass the context record with the parameter <code>contextPath</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code>contextFilter</code> entry</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>Attribute of the root node to filter</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>Value to filter for. Placeholders like <code>${ASSETNUM}</code> are replaced by the properties of the context record.</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>Optional. <code>equals</code> (default), <code>notEquals</code>, <code>isIn</code>, <code>isNotNull</code>, <code>isNull</code>, <code>like</code>, <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workorder"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"contextFilter"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ASSETNUM"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${ASSETNUM}"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The context filter is added to the filters and searches of the user. The user can still filter the list further.</li>
+<li>If a placeholder has no value in the context record, the list is not shown and an error is displayed.</li>
+<li>The context record is available in the tree title as <code>${$context.$contextRecord.properties.ATTRIBUTE}</code>.</li>
+<li>A tree can only use the attributes of one kind of context record. For a different kind of context record (e.g. <code>LOCATION</code> instead of <code>ASSETNUM</code>) create another tree. Both trees can share one template.</li>
+</ul>
 <h3 id="detail-view">Detail view<a class="headerlink" href="#detail-view" title="Permanent link">&para;</a></h3>
 <p>The default behavior of a detail view (as described above) can be changed with the following settings:</p>
 <table>

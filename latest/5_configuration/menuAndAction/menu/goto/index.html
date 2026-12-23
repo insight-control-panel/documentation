@@ -6564,6 +6564,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#list-in-the-context-of-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        List in the context of a record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#to-given-path-keep-header-label-and-link" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10591,6 +10602,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#list-in-the-context-of-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        List in the context of a record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#to-given-path-keep-header-label-and-link" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10835,6 +10857,22 @@
 <span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tree/node/id"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="list-in-the-context-of-a-record">List in the context of a record<a class="headerlink" href="#list-in-the-context-of-a-record" title="Permanent link">&para;</a></h2>
+<p>Go to the list of the tree <code>workorder-asset</code>. The current record is passed as context with the parameter <code>contextPath</code>. The tree filters its list with the attributes of the context record, see <a href="../../../layout/layout/#context-filter">context filter</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Workorders"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"goto"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"icon-list"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workorder-asset"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"contextPath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${object.path}"</span>
+<span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
