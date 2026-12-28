@@ -5110,6 +5110,56 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Templates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Templates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#json-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        JSON template
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#javascript-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Javascript template
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#node" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Node
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vscode-integration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10747,6 +10797,56 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Templates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Templates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#json-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        JSON template
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#javascript-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Javascript template
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#node" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Node
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vscode-integration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -10994,12 +11094,12 @@
 <tr>
 <td><code>trees</code></td>
 <td><code>Required</code></td>
-<td>Base of use-case <a href="../../insightConfigurations/insight-config/">configurations</a>, <a href="">template</a> support available</td>
+<td>Base of use-case <a href="../../insightConfigurations/insight-config/">configurations</a>, <a href="#templates">template</a> support available</td>
 </tr>
 <tr>
 <td><code>trees/templates</code></td>
 <td><code>Required</code></td>
-<td></td>
+<td>Outsourced nodes (<code>.json</code>) and scripts (<code>.js</code>), see <a href="#templates">templates</a></td>
 </tr>
 <tr>
 <td><code>trees/mapping</code></td>
@@ -11141,6 +11241,69 @@ store-token: 7d48d5fc-5165-4957-bdd4-8e5d819725b4
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>.:/configurations<span class="w"> </span>rodias.azurecr.io/insight-cli:36.1.0<span class="w"> </span>insight<span class="w"> </span>upload<span class="w"> </span>all<span class="w"> </span>--store-token<span class="w"> </span>someToken
 </code></pre></div>
+<h3 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h3>
+<p>Parts of a use case can be outsourced into the <code>trees/templates</code> directory and reused in several use cases. The Insight CLI inserts them when generating the use cases of <code>insight upload suite-configurations</code>, <code>insight upload maximo-configurations</code> and <code>insight upload open-configurations</code> (and therefore <code>insight upload all</code>). The uploaded use case contains the resolved content only.</p>
+<p>Template names are the file path relative to <code>trees/templates</code> without the file extension, using <code>/</code> as separator (subdirectories are allowed).</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Template file</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$json</code></td>
+<td><code>&lt;name&gt;.json</code></td>
+<td>All properties of the template are merged into the object containing the directive.</td>
+</tr>
+<tr>
+<td><code>$js</code></td>
+<td><code>&lt;name&gt;.js</code></td>
+<td>The content of the script file is set as the value of the property <code>js</code> of the surrounding object.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="json-template">JSON template<a class="headerlink" href="#json-template" title="Permanent link">&para;</a></h4>
+<p>Recurring nodes can be outsourced to avoid rewriting them again and again, which also improves maintainability.</p>
+<p>Stored in <code>trees/templates/node/doclinks.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DOCLINKS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Documents"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"db"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"constraint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OWNERTABLE='WORKORDER'"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h4 id="javascript-template">Javascript template<a class="headerlink" href="#javascript-template" title="Permanent link">&para;</a></h4>
+<p>Recurring JavaScript, for example from an attributeControl, can be outsourced here and included in many places without rewriting the code.</p>
+<p>Stored in <code>trees/templates/node/action.js</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">doSomething</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+</code></pre></div>
+<h4 id="node">Node<a class="headerlink" href="#node" title="Permanent link">&para;</a></h4>
+<p>Templates can be attached at any level of a node. A single object can use one <code>$json</code> and one <code>$js</code> directive.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"$json"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node/doclinks"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Work order documents"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"attribute"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"description"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"$js"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node/action"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Rules:</p>
+<ul>
+<li>Directives can be used on any object level of a use case and inside arrays. Templates can contain further directives (nesting).</li>
+<li>Properties defined next to a directive always win over the template. The merge is shallow: a local <code>query</code> replaces the <code>query</code> of the template completely, it is not merged property by property. A local <code>js</code> property wins over a <code>$js</code> script file.</li>
+<li>Line breaks of <code>.js</code> templates are removed. Scripts must therefore not contain <code>//</code> line comments and every statement must be terminated with <code>;</code>.</li>
+<li>A missing template or a non-string template name aborts the generation with an error naming the affected file.</li>
+<li>Files in <code>trees/templates</code> itself are not uploaded as use cases.</li>
+</ul>
 <h3 id="vscode-integration">VSCode Integration<a class="headerlink" href="#vscode-integration" title="Permanent link">&para;</a></h3>
 <p>In Visual Studio Code, tasks can be used to support the work workflow. These tasks can also be executed via shortcut so that configurations can be made as quickly and conveniently as possible.
 The tasks.json file must be stored in the workspace as follows:</p>
