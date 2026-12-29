@@ -7501,6 +7501,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selecting rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -10932,6 +10949,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selecting rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11900,6 +11934,46 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<h3 id="selecting-rows">Selecting rows<a class="headerlink" href="#selecting-rows" title="Permanent link">&para;</a></h3>
+<p>Clicking a <code>row</code> highlights it. Clicking a <code>row</code> does not reload it. Expanding or collapsing a <code>row</code> and dragging it by the move icon do not change the selection. Multiple rows can be selected, similar to <a href="../../table/table/#selections">tables</a>:</p>
+<ul>
+<li><code>CTRL+click</code> adds a <code>row</code> to the selection or removes it from the selection.</li>
+<li><code>SHIFT+click</code> selects all visible rows from the last selected <code>row</code> to the clicked <code>row</code>.</li>
+<li>A right click selects the <code>row</code> unless it is already part of the selection. An existing multi selection is kept if the right-clicked <code>row</code> belongs to it.</li>
+</ul>
+<p>Only rows of the same node can be selected together.</p>
+<p>The selected records are available for the menu actions of the <a href="#context-menu">context menu</a> of a <code>row</code>. Menu actions that support <code>multi</code> handling, like the <code>form</code> action, receive them in <code>${$payload.selections}</code>. Example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Move"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"form"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"actionValues"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"allowMultipleObjects"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"temp"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reason"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reason"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Text"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"control"</span><span class="p">:</span><span class="w"> </span><span class="s2">"enabled"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"then"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"script"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"backend"</span><span class="p">:</span><span class="w"> </span><span class="s2">"business-suite"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"moveResources"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"resourceIds"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${$payload.selections}"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${$payload.reason}"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 <h2 id="tasks">Tasks<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h2>
 <p>Insight nodes can be visualized as a <code>task</code> in a Gantt chart. Only allowed, if the parent node or the node itself is defined as a <code>row</code>. Use the following notation:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -12348,7 +12422,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="context-menu">Context menu<a class="headerlink" href="#context-menu" title="Permanent link">&para;</a></h2>
-<p>Each Gantt chart will automatically render a context menu when right clicking on <code>task</code>s or <code>row</code>s, if their nodes have menu actions configured. Menu actions triggered by this context menu will have additional parameters available for use.</p>
+<p>Each Gantt chart will automatically render a context menu when right clicking on <code>task</code>s or <code>row</code>s, if their nodes have menu actions configured. If several <code>row</code>s or <code>task</code>s are selected, the menu actions are executed with all selected records (see <a href="#selecting-rows">Selecting rows</a>). Menu actions triggered by this context menu will have additional parameters available for use.</p>
 <ul>
 <li><code>ganttReferenceDate</code>: The reference date as shown above the Gantt chart.</li>
 <li><code>ganttStartDate</code>: The date of the position on the <code>row</code>, where the right click was issued.</li>
@@ -13433,7 +13507,7 @@
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>If you want to make rows draggable, you need to configure a <code>dnd</code> action for the <code>row</code> and enable the <code>defaultTableArea</code>. Example:</p>
+<p>If you want to make rows draggable, you need to configure a <code>dnd</code> action for the <code>row</code> and enable the <code>defaultTableArea</code>. A move icon is then shown in the table next to the <code>row</code>, which is used to drag the <code>row</code>. Example:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Employees"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"planning"</span><span class="p">,</span>
